@@ -196,3 +196,7 @@ Some text[^1] with a footnote.
 ```
 
 Pandoc collects footnotes and renders them at the bottom of the page.
+
+## Deployment
+
+The site is hosted on GitHub Pages at <https://jttninjacode.github.io/>. Every push to `main` triggers `.github/workflows/deploy.yml`, which installs Pandoc, runs `make SITE_URL=https://jttninjacode.github.io`, and publishes `build/`. You can also re-run it manually from the repo's Actions tab.
