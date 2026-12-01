@@ -16,7 +16,7 @@ $endif$
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${root}style.css?v=24">
+    <link rel="stylesheet" href="${root}style.css?v=25">
 $if(math)$
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -194,9 +194,11 @@ $endif$
             document.body.appendChild(toc);
 
             var tocLinks = toc.querySelectorAll('a');
-            // Update the marker only after scrolling settles, so a smooth
-            // scroll from a TOC click doesn't flash every entry it passes.
+            // Text and rule follow the scroll immediately; the diamond only
+            // surfaces once scrolling settles, so a smooth scroll from a TOC
+            // click shows the focus moving without flashing every diamond.
             var tocTimer = null;
+            var tocItems = toc.querySelectorAll('li');
             function updateToc() {
                 var scrollPos = window.scrollY + 120;
                 var current = '';
@@ -211,11 +213,21 @@ $endif$
                     link.closest('li').classList.toggle('active', on);
                 });
             }
+            function settleToc() {
+                tocItems.forEach(function(li) {
+                    li.classList.toggle('settled', li.classList.contains('active'));
+                });
+            }
             window.addEventListener('scroll', function() {
+                updateToc();
+                tocItems.forEach(function(li) {
+                    if (!li.classList.contains('active')) li.classList.remove('settled');
+                });
                 clearTimeout(tocTimer);
-                tocTimer = setTimeout(updateToc, 150);
+                tocTimer = setTimeout(settleToc, 180);
             });
             updateToc();
+            settleToc();
         }
 
         // Append anchor symbols AFTER TOC is built

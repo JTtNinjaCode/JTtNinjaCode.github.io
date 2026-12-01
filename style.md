@@ -113,11 +113,11 @@ Every rule fades out at its ends, like the ornament's lines, so it reads as a dr
 
 ## Heading Anchors
 
-- `§` (section sign) in the heading's own font (Playfair), 0.75em, `#555`, after each h2/h3; hidden until the heading is hovered; click copies the section URL
+- `§` (section sign) in the heading's own font (Playfair), 0.7em, lifted 0.18em so it centres on the letters instead of hanging below the baseline, `#555`, after each h2/h3; hidden until the heading is hovered; click copies the section URL
 
 ## Table of Contents
 
-- Fixed left sidebar (11.6rem wide, `left: 0.9rem`). The current-section marker updates only after scrolling settles (150ms), so clicking an entry doesn't flash every entry passed on the way at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
+- Fixed left sidebar (11.6rem wide, `left: 0.9rem`). The current entry's text and vertical rule follow the scroll immediately (so the focus visibly moves); its diamond only surfaces once scrolling has settled for 180ms (`li.active.settled`), so a smooth scroll from a TOC click doesn't flash diamonds on every entry it passes. Hovered entries show the diamond immediately at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
 - 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Diamond marker 0.36rem (1px outline); the vertical rule fades at both ends. The hovered entry and the current section turn `#e8e8e8`, a short vertical rule grows in at their left, and a small diamond surfaces to the left of the rule. Long items fade and marquee on hover (inside `.toc-clip`, so the markers stay put)
 
 ## Floating UI
