@@ -95,12 +95,12 @@ Taken from the `· ◇ ·` ornament (the ornament itself is static apart from br
 
 ## Heading Anchors
 
-- `#` after each h2/h3, hidden until the heading is hovered; click copies the section URL
+- Fullwidth `＃` (U+FF03, Noto Serif TC loaded as a one-glyph subset) after each h2/h3 at 0.8em, hidden until the heading is hovered; click copies the section URL
 
 ## Table of Contents
 
-- Fixed left sidebar (11rem wide) at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
-- 0.95rem, `#666`, 11rem wide. The hovered entry and the current section turn `#e8e8e8`, a short vertical rule grows in at their left, and a small diamond surfaces to the left of the rule. Long items fade and marquee on hover (inside `.toc-clip`, so the markers stay put)
+- Fixed left sidebar (11.6rem wide, `left: 0.9rem`) at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
+- 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Diamond marker 0.48rem. The hovered entry and the current section turn `#e8e8e8`, a short vertical rule grows in at their left, and a small diamond surfaces to the left of the rule. Long items fade and marquee on hover (inside `.toc-clip`, so the markers stay put)
 
 ## Floating UI
 
@@ -119,7 +119,7 @@ Taken from the `· ◇ ·` ornament (the ornament itself is static apart from br
 
 ## Layout
 
-- 3-column CSS grid on `body`; content column `min(44.4rem, 100% - 3rem)` (~1066px at 24px, ~85 characters per line); `.full-bleed` spans the full width
+- 3-column CSS grid on `body`, gutters are equal `1fr` columns so the text column is always exactly centered; content column `min(44.4rem, 100% - 3rem)` (~1066px at 24px, ~85 characters per line); `.full-bleed` spans the full width
 
 ## Scaffolding
 

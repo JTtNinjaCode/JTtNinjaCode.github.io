@@ -16,6 +16,7 @@ $endif$
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&text=%EF%BC%83&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="${root}style.css?v=10">
 $if(math)$
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
@@ -215,7 +216,7 @@ $endif$
             var a = document.createElement('a');
             a.href = '#' + h.id;
             a.className = 'heading-anchor';
-            a.textContent = '#';
+            a.textContent = '\uFF03';  // fullwidth #
             a.setAttribute('aria-label', 'Copy link to this section');
             a.addEventListener('click', function(e) {
                 e.preventDefault();
