@@ -1,0 +1,57 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Build Commands
+
+- `make` — Build all Markdown files to HTML, copy `style.css` and images, generate `build/feed.xml`, and remove stale files from `build/`
+- `make SITE_URL=https://example.com` — Same, with absolute links in the RSS feed (default `http://localhost:8000`)
+- `make serve` — Build and start dev server at `localhost:8000`
+- `make clean` — Delete the `build/` directory
+
+No npm, no package manager. Dependencies are `pandoc` and `python3` (dev server only).
+
+## Creating and Managing Posts
+
+```bash
+scripts/new-post.sh YYYY-MM-DD "Post Title" [slug]   # scaffold post + update blog index (slug required for non-ASCII titles)
+scripts/delete-post.sh YYYY-MM-DD-slug               # remove post, its images, its blog.md entry and built output
+```
+
+Manual post creation: add `content/blog/YYYY-MM-DD-slug.md` with YAML frontmatter, then add a link in `content/blog.md` (newest first).
+
+## Architecture
+
+Static site generator built on Pandoc + Make. Source Markdown in `content/` builds to `build/`, preserving subdirectory structure.
+
+**Build pipeline:** `content/**/*.md` → Pandoc + `template.html` → `build/**/*.html`; `content/blog/*.md` → `scripts/build-feed.sh` + `feed-item.xml` → `build/feed.xml`
+
+Pandoc flags: `--standalone --template=template.html --highlight-style=breezedark --katex`
+
+Client-side JS lives inline in `template.html` (progress bar, TOC, heading anchors, code copy, lightbox, mobile nav). KaTeX is loaded only when the page has math (`$if(math)$`).
+
+## YAML Frontmatter
+
+```yaml
+---
+title: Post Title
+subtitle: Optional subtitle
+date: 2026-02-14          # posts only
+description: "Plain-text summary for <meta description>/og:description"
+author: Brian             # shown in footer; footer is omitted without it
+lang: en                  # optional, defaults to en (use zh-Hant for Chinese posts)
+root: "../"               # "../" for blog posts, "" for top-level pages
+---
+```
+
+`root` is critical — it controls relative paths to `style.css` and nav links. Wrong `root` breaks the entire page layout.
+
+## Template System
+
+`template.html` uses Pandoc's `$variable$` syntax. Key variables: `$title$`/`$pagetitle$`, `$subtitle$`, `$date$`, `$description$`, `$author$`, `$lang$`, `$root$`, `$body$`, `$math$`. Conditionals: `$if(variable)$...$endif$`.
+
+To add a top-level page: create `content/pagename.md` with `root: ""` and add a nav link in the `<nav>` section of `template.html`.
+
+## Styling
+
+Single file: `style.css`; design spec in `style.md` (keep the two in sync). Color palette: background `#121212`, text `#d4d4d4`, headings `#e8e8e8`, links `#a8b4c4` (hover `#fff`). To change site width, edit the content column `min(47rem, ...)` in `body`'s `grid-template-columns` (and the `@media (max-width: 980px)` copy). After changing `style.css`, bump `?v=` in `template.html` to bust caches.

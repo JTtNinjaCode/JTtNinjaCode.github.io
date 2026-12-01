@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="$if(lang)$$lang$$else$en$endif$">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+$if(title)$
+    <title>$pagetitle$</title>
+    <meta property="og:title" content="$pagetitle$">
+$endif$
+$if(description)$
+    <meta name="description" content="$description$">
+    <meta property="og:description" content="$description$">
+$endif$
+    <meta property="og:type" content="$if(date)$article$else$website$endif$">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121212'/%3E%3Cpath d='M50 12 L62 50 L50 88 L38 50Z' fill='%23d4d4d4'/%3E%3C/svg%3E">
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="${root}feed.xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="${root}style.css?v=3">
+$if(math)$
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll('.math.inline').forEach(function(el) {
+            katex.render(el.textContent, el, {throwOnError: false});
+        });
+        document.querySelectorAll('.math.display').forEach(function(el) {
+            katex.render(el.textContent, el, {throwOnError: false, displayMode: true});
+        });
+    });
+    </script>
+$endif$
+$if(highlighting-css)$
+    <style>$highlighting-css$</style>
+$endif$
+$for(header-includes)$
+    $header-includes$
+$endfor$
+</head>
+<body id="top">
+    <div id="progress-bar"></div>
+    <button id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+    <nav>
+        <a href="${root}index.html">site</a>
+        <a href="${root}me.html">me</a>
+        <a href="${root}blog.html">blog</a>
+        <a href="${root}links.html">links</a>
+    </nav>
+    <div class="ornament">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 60" fill="currentColor">
+            <path d="M250,8 L260,30 L250,52 L240,30Z"/>
+            <circle cx="233" cy="30" r="2.5"/>
+            <circle cx="267" cy="30" r="2.5"/>
+            <path d="M273,30 C290,30 300,16 320,16 C345,16 346,38 330,38 C314,38 322,20 342,22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M346,32 C362,44 382,36 390,26 C398,16 386,10 378,16 C372,20 376,32 390,28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M396,22 C404,12 414,18 406,28 C398,38 390,30 396,22Z"/>
+            <path d="M416,20 C426,16 430,26 422,32 C414,38 412,28 420,24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <g transform="translate(500,0) scale(-1,1)">
+                <path d="M273,30 C290,30 300,16 320,16 C345,16 346,38 330,38 C314,38 322,20 342,22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M346,32 C362,44 382,36 390,26 C398,16 386,10 378,16 C372,20 376,32 390,28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M396,22 C404,12 414,18 406,28 C398,38 390,30 396,22Z"/>
+                <path d="M416,20 C426,16 430,26 422,32 C414,38 412,28 420,24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+        </svg>
+    </div>
+$if(title)$
+    <header class="title-block">
+        <h1>$title$</h1>
+$if(subtitle)$
+        <div class="subtitle">$subtitle$</div>
+$endif$
+$if(date)$
+        <div class="date">$date$</div>
+$endif$
+    </header>
+$endif$
+    <main>
+$body$
+    </main>
+$if(author)$
+    <footer>
+        $for(author)$$author$$sep$, $endfor$
+    </footer>
+$endif$
+    <a href="#top" id="back-to-top" aria-label="Back to top">&#x2191;</a>
+    <script>
+    (function() {
+        var progressBar = document.getElementById('progress-bar');
+        var backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function() {
+            var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            if (scrollHeight > 0) {
+                progressBar.style.width = (scrollTop / scrollHeight * 100) + '%';
+            }
+            if (scrollTop > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        document.querySelectorAll('div.sourceCode').forEach(function(div) {
+            var btn = document.createElement('button');
+            btn.className = 'copy-btn';
+            btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>';
+            div.insertBefore(btn, div.firstChild);
+            btn.addEventListener('click', function() {
+                var code = div.querySelector('code');
+                if (code) {
+                    var text = code.textContent;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text);
+                    } else {
+                        var ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    btn.classList.add('copied');
+                    btn.innerHTML = '\u2713';
+                    setTimeout(function() {
+                        btn.classList.remove('copied');
+                        btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>';
+                    }, 1500);
+                }
+            });
+        });
+
+        var headings = document.querySelectorAll('main h2, main h3');
+
+        // Build TOC first (before anchors are appended to headings)
+        if (headings.length > 1) {
+            var toc = document.createElement('div');
+            toc.id = 'toc';
+            var ul = document.createElement('ul');
+            headings.forEach(function(h) {
+                var li = document.createElement('li');
+                if (h.tagName === 'H3') li.classList.add('toc-h3');
+                var a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = h.textContent;
+                li.appendChild(a);
+                ul.appendChild(li);
+            });
+            toc.appendChild(ul);
+            document.body.appendChild(toc);
+
+            var tocLinks = toc.querySelectorAll('a');
+            window.addEventListener('scroll', function() {
+                var scrollPos = window.scrollY + 120;
+                var current = '';
+                headings.forEach(function(h) {
+                    if (h.offsetTop <= scrollPos) {
+                        current = h.id;
+                    }
+                });
+                tocLinks.forEach(function(link) {
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        // Append anchor symbols AFTER TOC is built
+        headings.forEach(function(h) {
+            var a = document.createElement('a');
+            a.href = '#' + h.id;
+            a.className = 'heading-anchor';
+            a.textContent = '#';
+            a.setAttribute('aria-label', 'Copy link to this section');
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                var url = window.location.origin + window.location.pathname + '#' + h.id;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url);
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = url;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+            });
+            h.appendChild(a);
+        });
+
+        // TOC overflow detection for marquee
+        function checkTocOverflow() {
+            var tocEl = document.getElementById('toc');
+            if (!tocEl || getComputedStyle(tocEl).display === 'none') return;
+            tocEl.querySelectorAll('li').forEach(function(li) {
+                var link = li.querySelector('a');
+                if (!link) return;
+                if (link.scrollWidth > li.clientWidth) {
+                    li.classList.add('toc-overflow');
+                    var scrollDist = link.scrollWidth - li.clientWidth;
+                    var duration = Math.max(scrollDist / 40 + 1, 3);
+                    li.style.setProperty('--scroll-distance', -scrollDist + 'px');
+                    li.style.setProperty('--marquee-duration', duration + 's');
+                } else {
+                    li.classList.remove('toc-overflow');
+                }
+            });
+        }
+        checkTocOverflow();
+        document.fonts.ready.then(checkTocOverflow);
+        window.addEventListener('resize', checkTocOverflow);
+
+        // Image lightbox
+        var images = Array.from(document.querySelectorAll('main img'));
+        if (images.length > 0) {
+            var overlay = document.createElement('div');
+            overlay.className = 'lightbox-overlay';
+            var lbImg = document.createElement('img');
+            var closeBtn = document.createElement('button');
+            closeBtn.className = 'lightbox-close';
+            closeBtn.innerHTML = '&times;';
+            closeBtn.setAttribute('aria-label', 'Close');
+            var prevBtn = document.createElement('button');
+            prevBtn.className = 'lightbox-prev';
+            prevBtn.innerHTML = '&#8249;';
+            prevBtn.setAttribute('aria-label', 'Previous image');
+            var nextBtn = document.createElement('button');
+            nextBtn.className = 'lightbox-next';
+            nextBtn.innerHTML = '&#8250;';
+            nextBtn.setAttribute('aria-label', 'Next image');
+            overlay.appendChild(lbImg);
+            overlay.appendChild(closeBtn);
+            overlay.appendChild(prevBtn);
+            overlay.appendChild(nextBtn);
+            document.body.appendChild(overlay);
+
+            var currentIdx = 0;
+
+            function openLightbox(idx) {
+                currentIdx = idx;
+                lbImg.src = images[idx].src;
+                lbImg.alt = images[idx].alt || '';
+                overlay.classList.add('active');
+            }
+
+            function closeLightbox() {
+                overlay.classList.remove('active');
+            }
+
+            function navigate(dir) {
+                currentIdx = (currentIdx + dir + images.length) % images.length;
+                lbImg.src = images[currentIdx].src;
+                lbImg.alt = images[currentIdx].alt || '';
+            }
+
+            images.forEach(function(img, i) {
+                img.addEventListener('click', function() { openLightbox(i); });
+            });
+
+            closeBtn.addEventListener('click', closeLightbox);
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) closeLightbox();
+            });
+            prevBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                navigate(-1);
+            });
+            nextBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                navigate(1);
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (!overlay.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navigate(-1);
+                if (e.key === 'ArrowRight') navigate(1);
+            });
+        }
+
+        document.getElementById('nav-toggle').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('open');
+        });
+    })();
+    </script>
+</body>
+</html>
