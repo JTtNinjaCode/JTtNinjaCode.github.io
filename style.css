@@ -110,45 +110,8 @@ nav a {
     color: #888;
     text-decoration: none;
     padding-bottom: 0.15rem;
-    transition: color 0.3s;
-}
-
-/* Small "· ◇ ·" under the current link; other links show it on hover */
-nav a .motif {
-    --m-size: 0.3rem;
-    --m-reach: 0.55rem;
-    position: absolute;
-    left: 50%;
-    bottom: -0.35rem;
-    margin-left: calc(var(--m-size) / -2);
-    color: #888;
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-nav a:hover .motif,
-nav a[aria-current="page"] .motif {
-    opacity: 1;
-}
-
-/* In the nav the mark is static: already a diamond, dots already out */
-nav a .motif .m-sq-a,
-nav a .motif .m-sq-b {
-    transform: rotate(45deg);
-    transition: none;
-}
-
-nav a .motif .m-dot {
-    opacity: 1;
-    transition: none;
-}
-
-nav a .motif .m-dot-l {
-    transform: translateX(calc(var(--m-reach) * -1));
-}
-
-nav a .motif .m-dot-r {
-    transform: translateX(var(--m-reach));
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
 }
 
 nav a + a::before {
@@ -161,10 +124,12 @@ nav a + a::before {
 
 nav a:hover {
     color: #e8e8e8;
+    border-bottom-color: #555;
 }
 
 nav a[aria-current="page"] {
     color: #e8e8e8;
+    border-bottom-color: #888;
 }
 
 /* === Ornament === */
@@ -604,8 +569,7 @@ h3:hover .heading-anchor,
  * dots slide out left and right.
  *
  *   .dbtn   button-sized (back to top, copy). Opens on hover/focus.
- *   .motif  text-sized mark (nav, section breaks). Opens with .is-open
- *           or on hover of its nav link.
+ *   .motif  text-sized mark (section breaks). Opens with .is-open.
  */
 
 :root {

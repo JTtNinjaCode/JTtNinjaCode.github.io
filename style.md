@@ -27,7 +27,6 @@ Taken from the `· ◇ ·` ornament (the ornament itself is static apart from br
 
 | Where | Component | Trigger |
 |-------|-----------|---------|
-| Nav current-page mark | `.motif` appended to each `nav a` by JS | **Static** `·◇·` (no morph): shown under the active link, fades in under other links on hover |
 | Section breaks | `<hr>` → `.section-break .motif` (JS) | Opens when scrolled into view (IntersectionObserver), once |
 | Back to top | `.dbtn` | Hover / focus |
 
@@ -46,13 +45,13 @@ Taken from the `· ◇ ·` ornament (the ornament itself is static apart from br
 ## Navigation
 
 - Centered row of all-small-caps text links (1.25rem = 30px), `#888`, separated by `·` in `#555`
-- Hover → `#e8e8e8` plus a small static `·◇·` mark fading in below; current section → `#e8e8e8` with the mark shown (JS sets `aria-current`; blog posts count as "blog")
+- Hover → `#e8e8e8` with a `#555` 1px underline fading in; current section → `#e8e8e8` with a `#888` underline. No diamond here: the ornament right below is the only diamond in the header (JS sets `aria-current`; blog posts count as "blog")
 - Same on mobile, no hamburger
 
 ## Ornament
 
 - Under the nav: two hairlines fading outward, a small outlined diamond and two dots. `#666`, 15rem (max 70%)
-- Static; brightens to `#bbb` on hover. The same `· ◇ ·` shape is reused for section breaks, the nav mark, the back-to-top button and the `◆ ◇ ·` list bullets (see Diamond Motif)
+- Static; brightens to `#bbb` on hover. The same `· ◇ ·` shape is reused for section breaks, the TOC marker, the back-to-top button and the `◆ ◇ ·` list bullets (see Diamond Motif)
 
 ## Page Title Block
 
