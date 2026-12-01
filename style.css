@@ -894,7 +894,6 @@ h3:hover .heading-anchor,
     transition: transform 0.3s var(--motif-ease);
 }
 
-#toc li:hover::before,
 #toc li.active.settled::before {
     opacity: 1;
     transform: translateY(-50%) rotate(45deg) scale(1);

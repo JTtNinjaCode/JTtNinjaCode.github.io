@@ -117,8 +117,8 @@ Every rule fades out at its ends, like the ornament's lines, so it reads as a dr
 
 ## Table of Contents
 
-- Fixed left sidebar (11.6rem wide, `left: 0.9rem`). The current entry's text and vertical rule follow the scroll immediately (so the focus visibly moves); its diamond only surfaces once scrolling has settled for 180ms (`li.active.settled`), so a smooth scroll from a TOC click doesn't flash diamonds on every entry it passes. Hovered entries show the diamond immediately at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
-- 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Diamond marker 0.36rem (1px outline); the vertical rule fades at both ends. The hovered entry and the current section turn `#e8e8e8`, a short vertical rule grows in at their left, and a small diamond surfaces to the left of the rule. Long items fade and marquee on hover (inside `.toc-clip`, so the markers stay put)
+- Fixed left sidebar (11.6rem wide, `left: 0.9rem`). The current entry's text and vertical rule follow the scroll immediately (so the focus visibly moves); its diamond only surfaces once scrolling has settled for 180ms (`li.active.settled`), so a smooth scroll from a TOC click doesn't flash diamonds on every entry it passes. The diamond means *current position* only: hovering an entry brightens its text and grows the rule, but never shows a diamond at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
+- 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Diamond marker 0.36rem (1px outline); the vertical rule fades at both ends. The hovered entry and the current section turn `#e8e8e8` and a short vertical rule grows in at their left; only the current section also gets a small diamond to the left of the rule. Long items fade and marquee on hover (inside `.toc-clip`, so the markers stay put)
 
 ## Floating UI
 
