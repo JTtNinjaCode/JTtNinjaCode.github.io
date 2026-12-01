@@ -15,7 +15,11 @@ One quiet, book-like system: dark page, serif type, hairline rules, a single coo
 | Accent (body links, progress bar) | `#a8b4c4` |
 | Code surface | `#1e1e1e` |
 
-Nothing uses pure `#fff`.
+Nothing uses pure `#fff` at rest; it appears only as a hover peak (blog-index titles).
+
+## Interaction
+
+Everything decorative or secondary is muted at rest and brightens on hover (0.3–0.4s): nav links, ornament, `<hr>` diamond, list bullets, blockquotes (text → `#e8e8e8`, rule → accent, cite brightens), figure captions, table rows (with `#181818` row tint), blog-index rows (title, date and rule together), title-block subtitle/date, footer, TOC, heading anchors, copy and back-to-top buttons.
 
 ## Typography
 
@@ -29,7 +33,7 @@ Nothing uses pure `#fff`.
 
 ## Navigation
 
-- Centered row of all-small-caps text links (1.3rem), `#888`, separated by `·` in `#555`
+- Centered row of all-small-caps text links (1.5rem), `#888`, separated by `·` in `#555`
 - Hover → `#e8e8e8`; current section → `#e8e8e8` + 1px `#666` underline (JS sets `aria-current`; blog posts count as "blog")
 - Same on mobile, no hamburger
 

@@ -106,7 +106,7 @@ nav {
 
 nav a {
     position: relative;
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     color: #888;
     text-decoration: none;
     padding-bottom: 0.15rem;
@@ -138,6 +138,11 @@ nav a[aria-current="page"] {
     margin: 2.25rem 0 1.75rem;
     color: #666;
     line-height: 0;
+    transition: color 0.4s;
+}
+
+.ornament:hover {
+    color: #bbb;
 }
 
 .ornament svg {
@@ -151,6 +156,19 @@ nav a[aria-current="page"] {
 header.title-block {
     margin-bottom: 2rem;
     text-align: center;
+}
+
+header.title-block .subtitle,
+header.title-block .date {
+    transition: color 0.3s;
+}
+
+header.title-block:hover .subtitle {
+    color: #ccc;
+}
+
+header.title-block:hover .date {
+    color: #aaa;
 }
 
 main > :first-child {
@@ -217,6 +235,14 @@ li > ul > li > ul > li::before {
     top: 0;
 }
 
+ul > li::before {
+    transition: color 0.3s;
+}
+
+ul > li:hover::before {
+    color: #bbb;
+}
+
 ol > li::marker {
     color: #888;
 }
@@ -234,6 +260,12 @@ blockquote {
     border-left: 1px solid #444;
     color: #b4b4b4;
     font-style: italic;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+blockquote:hover {
+    color: #e8e8e8;
+    border-left-color: #a8b4c4;
 }
 
 blockquote p {
@@ -252,6 +284,11 @@ blockquote cite {
     font-style: normal;
     font-variant: all-small-caps;
     letter-spacing: 0.08em;
+    transition: color 0.3s;
+}
+
+blockquote:hover cite {
+    color: #bbb;
 }
 
 /* === Code === */
@@ -340,6 +377,11 @@ hr::after {
     white-space: pre;
     color: #666;
     font-size: 0.9rem;
+    transition: color 0.4s;
+}
+
+hr:hover::after {
+    color: #bbb;
 }
 
 /* === Footnotes === */
@@ -380,6 +422,11 @@ footer {
     text-align: center;
     font-variant: all-small-caps;
     letter-spacing: 0.12em;
+    transition: color 0.3s;
+}
+
+footer:hover {
+    color: #bbb;
 }
 
 /* === Tables === */
@@ -405,6 +452,15 @@ th {
     border-bottom-color: #666;
 }
 
+td {
+    transition: color 0.3s, background 0.3s;
+}
+
+tbody tr:hover td {
+    color: #e8e8e8;
+    background: #181818;
+}
+
 /* === Figures === */
 
 figure {
@@ -424,6 +480,11 @@ figcaption {
     margin-top: 0.5rem;
     font-style: italic;
     line-height: 1.4;
+    transition: color 0.3s;
+}
+
+figure:hover figcaption {
+    color: #ccc;
 }
 
 /* === Epigraph === */
@@ -582,6 +643,11 @@ h3:hover .heading-anchor,
     margin: 0;
     padding: 0.55rem 0;
     border-bottom: 1px solid #222;
+    transition: border-color 0.3s;
+}
+
+.blog-index main li:hover {
+    border-bottom-color: #555;
 }
 
 .blog-index main li::before {
@@ -597,6 +663,11 @@ h3:hover .heading-anchor,
 .blog-index main li a {
     color: #d4d4d4;
     text-decoration: none;
+    transition: color 0.3s;
+}
+
+.blog-index main li:hover a {
+    color: #fff;
 }
 
 .blog-index main li a:hover {
@@ -610,6 +681,11 @@ h3:hover .heading-anchor,
     font-variant: all-small-caps;
     letter-spacing: 0.1em;
     white-space: nowrap;
+    transition: color 0.3s;
+}
+
+.blog-index main li:hover .post-date {
+    color: #bbb;
 }
 
 /* === Responsive === */
