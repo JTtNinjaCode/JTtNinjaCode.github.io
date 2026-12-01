@@ -16,7 +16,7 @@ $endif$
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${root}style.css?v=35">
+    <link rel="stylesheet" href="${root}style.css?v=36">
 $if(math)$
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -276,7 +276,9 @@ $endif$
                 window.addEventListener(type, function() { if (lockedLi) releaseLock(); }, { passive: true });
             });
             function updateToc() {
-                var scrollPos = window.scrollY + 120;
+                // A section counts as current once its heading is within 5rem of the top
+                var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+                var scrollPos = window.scrollY + 5 * rem;
                 var current = pageTitle ? 'top' : '';
                 headings.forEach(function(h) {
                     if (h.offsetTop <= scrollPos) {
