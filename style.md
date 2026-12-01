@@ -28,7 +28,7 @@ Nothing uses pure `#fff` at rest; it appears only as a hover peak (blog-index ti
 
 ## Interaction
 
-Everything decorative or secondary is muted at rest and brightens on hover (0.3–0.4s): nav links, ornament, list bullets, blockquotes (text → `#e8e8e8`, rule → accent, cite brightens), figure captions, table rows (with a `#1c1c1c` row tint that fades out to both sides), blog-index rows (title, date and rule together), title-block subtitle/date, footer, TOC, heading anchors.
+Everything decorative or secondary is muted at rest and brightens on hover (0.3–0.4s): nav links, ornament, list bullets, blockquotes (text → `#e8e8e8`, rule → accent, cite brightens), figure captions, table rows (a `#1c1c1c` tint fading out to both sides, plus a brighter rule; both fade in over 0.35s via `@property --row-tint/--row-rule`), blog-index rows (title, date and rule together), title-block subtitle/date, footer, TOC, heading anchors.
 
 ## Diamond Motif (signature motion)
 
@@ -118,7 +118,7 @@ Every rule fades out at its ends, like the ornament's lines (long fades: solid o
 ## Table of Contents
 
 - Fixed left sidebar (11.6rem wide, `left: 0.9rem`). The current entry's text and vertical rule follow the scroll immediately (so the focus visibly moves), and once lit an entry stays lit for at least 380ms (`li.lit`) so its rule always grows all the way before retracting, even when scrolling fast; at the bottom of the page the last entry counts as current; its diamond only surfaces once scrolling has settled for 180ms (`li.active.settled`), so a smooth scroll from a TOC click doesn't flash diamonds on every entry it passes. The diamond means *current position* only: hovering an entry brightens its text and grows the rule, but never shows a diamond at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
-- 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Diamond marker 0.36rem (1px outline); the vertical rule fades at both ends. The hovered entry and the current section turn `#e8e8e8` and a short vertical rule grows in at their left; only the current section also gets a small diamond to the left of the rule. Long items fade and marquee on hover (inside `.toc-clip`, so the markers stay put)
+- 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Hovered and current entries turn `#e8e8e8`. A **single** vertical rule (`.toc-indicator`, fading at both ends) slides to the current entry (0.45s), so the focus visibly moves without several rules lighting up at once. A small diamond (0.36rem) surfaces left of the rule only for the current entry and only once scrolling has settled (180ms); hover never shows a diamond. At the page bottom the last entry counts as current. Long items fade and marquee on hover (inside `.toc-clip`)
 
 ## Floating UI
 

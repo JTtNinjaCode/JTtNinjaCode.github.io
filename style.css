@@ -569,10 +569,32 @@ tbody tr:hover td {
     color: #e8e8e8;
 }
 
-tbody tr:hover {
+/*
+ * Row hover: the tint and the brighter rule fade in. Gradients can't be
+ * transitioned directly, so their colours are registered custom properties.
+ */
+@property --row-tint {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: rgba(28, 28, 28, 0);
+}
+
+@property --row-rule {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #2a2a2a;
+}
+
+tbody tr {
     background:
-        var(--fade-rule-mid) bottom / 100% 1px no-repeat,
-        linear-gradient(90deg, transparent, #1c1c1c 35%, #1c1c1c 65%, transparent);
+        linear-gradient(90deg, transparent, var(--row-rule) 35%, var(--row-rule) 65%, transparent) bottom / 100% 1px no-repeat,
+        linear-gradient(90deg, transparent, var(--row-tint) 35%, var(--row-tint) 65%, transparent);
+    transition: --row-tint 0.35s, --row-rule 0.35s;
+}
+
+tbody tr:hover {
+    --row-tint: rgba(28, 28, 28, 1);
+    --row-rule: #444;
 }
 
 /* === Figures === */
@@ -828,7 +850,7 @@ h3:hover .heading-anchor,
     .dbtn-dot,
     .motif i,
     #toc li::before,
-    #toc li::after {
+    #toc .toc-indicator {
         transition: none !important;
         animation: none !important;
     }
@@ -882,27 +904,30 @@ h3:hover .heading-anchor,
     transition: opacity 0.25s, transform 0.35s var(--motif-ease);
 }
 
-/* Short vertical rule between the diamond and the title */
-#toc li::after {
-    content: "";
+/* A single rule that slides to the current entry (positioned by JS) */
+#toc ul {
+    position: relative;
+}
+
+#toc .toc-indicator {
     position: absolute;
     left: 0.92rem;
-    top: 50%;
+    top: 0;
     width: 1px;
     height: 1.3em;
     background: linear-gradient(180deg, transparent, #e8e8e8 30%, #e8e8e8 70%, transparent);
-    transform: translateY(-50%) scaleY(0);
-    transition: transform 0.3s var(--motif-ease);
+    opacity: 0;
+    transition: transform 0.45s var(--motif-ease), opacity 0.3s;
+    pointer-events: none;
+}
+
+#toc .toc-indicator.visible {
+    opacity: 1;
 }
 
 #toc li.active.settled::before {
     opacity: 1;
     transform: translateY(-50%) rotate(45deg) scale(1);
-}
-
-#toc li:hover::after,
-#toc li.lit::after {
-    transform: translateY(-50%) scaleY(1);
 }
 
 #toc a {
@@ -913,7 +938,7 @@ h3:hover .heading-anchor,
 }
 
 #toc li:hover a,
-#toc li.lit a {
+#toc li.active a {
     color: #e8e8e8;
 }
 
