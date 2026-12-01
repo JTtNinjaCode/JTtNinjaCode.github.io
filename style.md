@@ -95,7 +95,7 @@ Every rule fades out at its ends, like the ornament's lines, so it reads as a dr
 
 ## Code
 
-- `#1e1e1e` surface that fades out at the left and right edges (2.5rem); custom `syntax.theme`: keywords `#a8b4c4`, types/builtins `#c3ccd6`, functions `#e2e2e2`, strings `#c8b89a`, numbers `#d2bf99`, comments `#6e6e6e` italic, operators `#9a9a9a`. No error highlighting (so Makefile tabs aren't flagged)
+- Solid `#1e1e1e` surface (no edge fade: it would leave the copy button floating on a fading background); custom `syntax.theme`: keywords `#a8b4c4`, types/builtins `#c3ccd6`, functions `#e2e2e2`, strings `#c8b89a`, numbers `#d2bf99`, comments `#6e6e6e` italic, operators `#9a9a9a`. No error highlighting (so Makefile tabs aren't flagged)
 - Copy button (shown when the block is hovered): 2rem square, `1px #333` border, `#888` icon; hover → `#e8e8e8` icon, `#888` border. No motif animation. ✓ for 1.5s after copying
 
 ## Tables

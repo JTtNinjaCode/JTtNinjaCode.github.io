@@ -399,16 +399,8 @@ pre code {
 
 div.sourceCode {
     position: relative;
-    /* Surface fades out at the left and right edges, like the hairlines */
-    background: linear-gradient(90deg, transparent, #1e1e1e 2.5rem, #1e1e1e calc(100% - 2.5rem), transparent);
+    background-color: #1e1e1e;
     border-radius: 0;
-}
-
-div.sourceCode pre,
-div.sourceCode pre.sourceCode {
-    background: transparent;
-    padding-left: 1.75rem;
-    padding-right: 1.75rem;
 }
 
 .copy-btn {
