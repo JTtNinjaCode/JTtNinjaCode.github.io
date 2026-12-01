@@ -18,7 +18,7 @@ scripts/new-post.sh YYYY-MM-DD "Post Title" [slug]   # scaffold post + update bl
 scripts/delete-post.sh YYYY-MM-DD-slug               # remove post, its images, its blog.md entry and built output
 ```
 
-Manual post creation: add `content/blog/YYYY-MM-DD-slug.md` with YAML frontmatter, then add a link in `content/blog.md` (newest first).
+Manual post creation: add `content/blog/YYYY-MM-DD-slug.md` with YAML frontmatter, then add `- [Title](blog/YYYY-MM-DD-slug.html) <span class="post-date">Month Day</span>` to `content/blog.md` (newest first).
 
 ## Architecture
 
@@ -40,6 +40,7 @@ date: 2026-02-14          # posts only
 description: "Plain-text summary for <meta description>/og:description"
 author: Brian             # shown in footer; footer is omitted without it
 lang: en                  # optional, defaults to en (use zh-Hant for Chinese posts)
+pageclass: blog-index     # optional body class (only content/blog.md uses it)
 root: "../"               # "../" for blog posts, "" for top-level pages
 ---
 ```

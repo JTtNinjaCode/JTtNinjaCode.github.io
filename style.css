@@ -50,9 +50,15 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 0.75rem;
 }
 
+h1, h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
 h1 { font-size: 1.8rem; }
-h2 { font-size: 1.4rem; }
-h3 { font-size: 1.15rem; }
+h2 { font-size: 1.55rem; margin-top: 2.5rem; }
+h3 { font-size: 1.1rem; }
 
 /* === Paragraphs & Inline === */
 
@@ -76,12 +82,15 @@ em {
 a {
     color: #a8b4c4;
     text-decoration: underline;
-    border-bottom: none;
-    transition: color 0.3s;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(168, 180, 196, 0.4);
+    text-underline-offset: 0.2em;
+    transition: color 0.3s, text-decoration-color 0.3s;
 }
 
 a:hover {
-    color: #fff;
+    color: #e8e8e8;
+    text-decoration-color: #e8e8e8;
 }
 
 /* === Navigation === */
@@ -91,7 +100,7 @@ nav {
     justify-content: center;
     gap: 2.2rem;
     padding-top: 0.75rem;
-    font-variant: small-caps;
+    font-variant: all-small-caps;
     letter-spacing: 0.14em;
 }
 
@@ -140,8 +149,12 @@ nav a[aria-current="page"] {
 /* === Article Header === */
 
 header.title-block {
-    margin-bottom: 0;
+    margin-bottom: 2rem;
     text-align: center;
+}
+
+main > :first-child {
+    margin-top: 0;
 }
 
 header.title-block h1 {
@@ -161,9 +174,12 @@ header.title-block .subtitle {
 }
 
 header.title-block .date {
-    font-size: 0.85rem;
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
     color: #777;
-    font-style: italic;
+    font-variant: all-small-caps;
+    letter-spacing: 0.12em;
 }
 
 /* === Lists === */
@@ -183,20 +199,26 @@ li {
 }
 
 ul > li::before {
-    content: "★";
+    content: "◆";
     position: absolute;
-    left: -1.3em;
-    font-size: 0.6em;
-    color: #888;
-    top: 0.45em;
+    left: -1.4em;
+    font-size: 0.5em;
+    color: #666;
+    top: 0.75em;
 }
 
 li > ul > li::before {
-    content: "☆";
+    content: "◇";
 }
 
 li > ul > li > ul > li::before {
-    content: "✦";
+    content: "·";
+    font-size: 1em;
+    top: 0;
+}
+
+ol > li::marker {
+    color: #888;
 }
 
 li > ul, li > ol {
@@ -207,40 +229,15 @@ li > ul, li > ol {
 /* === Blockquotes === */
 
 blockquote {
-    position: relative;
-    border-left: none;
-    padding: 2.5rem 3rem;
     margin: 2rem 0;
-    background: #1a1a1a;
-    border-radius: 0;
-    color: #aaa;
+    padding: 0.25rem 0 0.25rem 1.5rem;
+    border-left: 1px solid #444;
+    color: #b4b4b4;
     font-style: italic;
-    text-align: center;
-    transition: color 0.3s;
 }
 
-blockquote::before {
-    content: "\201C";
-    position: absolute;
-    top: 0.3rem;
-    left: 0.75rem;
-    font-size: 3.5rem;
-    color: #888;
-    font-family: Georgia, serif;
-    line-height: 1;
-    transition: color 0.3s;
-}
-
-blockquote::after {
-    content: "\201D";
-    position: absolute;
-    bottom: -0.5rem;
-    right: 0.75rem;
-    font-size: 3.5rem;
-    color: #888;
-    font-family: Georgia, serif;
-    line-height: 1;
-    transition: color 0.3s;
+blockquote p {
+    text-align: left;
 }
 
 blockquote p:last-child {
@@ -249,24 +246,11 @@ blockquote p:last-child {
 
 blockquote cite {
     display: block;
-    text-align: right;
-    font-style: italic;
-    color: #888;
     margin-top: 0.5rem;
-    transition: color 0.3s;
-}
-
-blockquote:hover {
-    color: #fff;
-}
-
-blockquote:hover::before,
-blockquote:hover::after {
-    color: #fff;
-}
-
-blockquote:hover cite {
-    color: #fff;
+    color: #777;
+    font-style: normal;
+    font-variant: all-small-caps;
+    letter-spacing: 0.08em;
 }
 
 /* === Code === */
@@ -310,22 +294,20 @@ div.sourceCode {
     width: 2rem;
     height: 2rem;
     background: #1e1e1e;
-    border: 1px solid #888;
-    border-radius: 0;
+    border: 1px solid #333;
     color: #888;
     font-size: 0.85rem;
     cursor: pointer;
     opacity: 0;
-    transition: opacity 0.2s, background 0.3s, color 0.3s, border-color 0.3s;
+    transition: opacity 0.2s, color 0.3s, border-color 0.3s;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .copy-btn:hover {
-    background: #fff;
-    color: #121212;
-    border-color: #fff;
+    color: #e8e8e8;
+    border-color: #888;
 }
 
 .copy-btn.copied {
@@ -347,18 +329,35 @@ div.sourceCode:hover .copy-btn {
 
 hr {
     border: none;
-    border-top: 1px solid #fff;
-    margin: 2rem 0;
+    margin: 2.5rem 0;
+    text-align: center;
+    overflow: visible;
+}
+
+hr::after {
+    content: "·  ◇  ·";
+    white-space: pre;
+    color: #666;
+    font-size: 0.9rem;
 }
 
 /* === Footnotes === */
 
 .footnotes {
-    margin-top: 2.5rem;
-    border-top: none;
-    padding-top: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #333;
     font-size: 0.85rem;
     color: #999;
+}
+
+.footnotes p {
+    text-align: left;
+}
+
+a.footnote-ref,
+a.footnote-back {
+    text-decoration: none;
 }
 
 .footnotes hr {
@@ -372,12 +371,28 @@ hr {
 /* === Footer === */
 
 footer {
-    margin-top: 3rem;
-    padding-top: 1rem;
-    border-top: none;
-    font-size: 0.8rem;
+    margin-top: 4rem;
+    padding: 1.5rem 0 1rem;
+    border-top: 1px solid #2a2a2a;
+    font-size: 0.85rem;
     color: #666;
     text-align: center;
+    font-variant: all-small-caps;
+    letter-spacing: 0.12em;
+}
+
+footer a {
+    color: #666;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #e8e8e8;
+}
+
+footer .sep {
+    margin: 0 0.6rem;
+    color: #444;
 }
 
 /* === Tables === */
@@ -391,12 +406,15 @@ table {
 th, td {
     text-align: left;
     padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid #fff;
+    border-bottom: 1px solid #2a2a2a;
 }
 
 th {
     color: #e8e8e8;
-    font-weight: bold;
+    font-weight: normal;
+    font-variant: all-small-caps;
+    letter-spacing: 0.08em;
+    border-bottom-color: #666;
 }
 
 /* === Figures === */
@@ -436,13 +454,20 @@ figcaption {
 
 .heading-anchor {
     margin-left: 0.4rem;
-    color: #666;
+    color: #555;
     text-decoration: none;
-    transition: color 0.3s;
+    opacity: 0;
+    transition: opacity 0.2s, color 0.3s;
+}
+
+h2:hover .heading-anchor,
+h3:hover .heading-anchor,
+.heading-anchor:focus {
+    opacity: 1;
 }
 
 .heading-anchor:hover {
-    color: #fff;
+    color: #e8e8e8;
 }
 
 /* === Reading Progress Bar === */
@@ -451,11 +476,11 @@ figcaption {
     position: fixed;
     top: 0;
     left: 0;
-    height: 3px;
-    background: #888;
+    height: 2px;
+    background: #a8b4c4;
+    opacity: 0.6;
     width: 0%;
     z-index: 1000;
-    transition: none;
 }
 
 /* === Back to Top (floating) === */
@@ -467,17 +492,16 @@ figcaption {
     width: 2.5rem;
     height: 2.5rem;
     background: #121212;
-    border: 1px solid #fff;
-    border-radius: 0;
+    border: 1px solid #333;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    font-size: 1.4rem;
+    color: #888;
+    font-size: 1.1rem;
     text-decoration: none;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s, background 0.3s, color 0.3s;
+    transition: opacity 0.3s, color 0.3s, border-color 0.3s;
 }
 
 #back-to-top.visible {
@@ -486,28 +510,20 @@ figcaption {
 }
 
 #back-to-top:hover {
-    background: #fff;
-    color: #121212;
-    border-color: #fff;
+    color: #e8e8e8;
+    border-color: #888;
 }
 
 /* === Table of Contents === */
 
 #toc {
     position: fixed;
-    top: 2rem;
-    transform: none;
+    top: 2.5rem;
     left: 2rem;
-    width: 14rem;
-    font-size: 1.0rem;
+    width: 13rem;
+    font-size: 0.85rem;
     line-height: 1.5;
     display: none;
-    /* Reset nav-inherited styles */
-    font-variant: normal;
-    letter-spacing: normal;
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
 }
 
 #toc ul {
@@ -531,24 +547,18 @@ figcaption {
 }
 
 #toc a {
-    color: #777;
+    color: #666;
     text-decoration: none;
     transition: color 0.3s;
     display: inline-block;
-    /* Reset nav a inherited styles */
-    font-size: 1.0rem;
-    border: none;
-    padding: 0;
-    margin: 0;
 }
 
 #toc a:hover {
-    color: #fff;
-    background: none;
+    color: #e8e8e8;
 }
 
 #toc a.active {
-    color: #fff;
+    color: #e8e8e8;
 }
 
 #toc li.toc-overflow {
@@ -571,6 +581,49 @@ figcaption {
     }
 }
 
+/* === Blog Index === */
+
+.blog-index main ul {
+    padding-left: 0;
+}
+
+.blog-index main li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #222;
+}
+
+.blog-index main li::before {
+    content: none;
+}
+
+.blog-index main li::after {
+    content: "";
+    flex: 1;
+    order: 1;
+}
+
+.blog-index main li a {
+    color: #d4d4d4;
+    text-decoration: none;
+}
+
+.blog-index main li a:hover {
+    color: #e8e8e8;
+}
+
+.blog-index .post-date {
+    order: 2;
+    color: #777;
+    font-size: 0.9rem;
+    font-variant: all-small-caps;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+
 /* === Responsive === */
 
 @media (max-width: 980px) {
@@ -588,7 +641,20 @@ figcaption {
     }
 
     h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.25rem; }
+    h2 { font-size: 1.35rem; }
+
+    header.title-block h1 {
+        font-size: 2.1rem;
+    }
+
+    p {
+        text-align: left;
+        hyphens: manual;
+    }
+
+    blockquote {
+        padding-left: 1rem;
+    }
 
     pre {
         padding: 1rem;
@@ -606,9 +672,6 @@ figcaption {
     #back-to-top {
         bottom: 1rem;
         right: 1rem;
-        width: 3.2rem;
-        height: 3.2rem;
-        font-size: 2rem;
     }
 }
 
@@ -652,7 +715,7 @@ figcaption {
 }
 
 .lightbox-close:hover {
-    color: #fff;
+    color: #e8e8e8;
 }
 
 .lightbox-prev,
@@ -675,7 +738,7 @@ figcaption {
 
 .lightbox-prev:hover,
 .lightbox-next:hover {
-    color: #fff;
+    color: #e8e8e8;
 }
 
 main img {

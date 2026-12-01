@@ -61,7 +61,7 @@ MONTH_NAME=$(LC_ALL=C date -d "$DATE" '+%B' 2>/dev/null || LC_ALL=C date -j -f '
 DAY=$(echo "$DATE" | cut -d'-' -f3 | sed 's/^0//')
 YEAR=$(echo "$DATE" | cut -d'-' -f1)
 
-ENTRY="- [${TITLE}](blog/${BASENAME}.html) — ${MONTH_NAME} ${DAY}"
+ENTRY="- [${TITLE}](blog/${BASENAME}.html) <span class=\"post-date\">${MONTH_NAME} ${DAY}</span>"
 
 # Add entry to blog.md under the correct year section, keeping entries newest-first
 if grep -q "^## ${YEAR}$" "$BLOG_MD" 2>/dev/null; then

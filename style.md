@@ -1,116 +1,111 @@
 # Design System
 
-## Colors
+One quiet, book-like system: dark page, serif type, hairline rules, a single cool accent. No filled buttons, no white boxes, no rounded corners. Interactive things start muted and brighten on hover.
 
-| Role       | Value     |
-|------------|-----------|
+## Tokens
+
+| Role | Value |
+|------|-------|
 | Background | `#121212` |
-| Body text  | `#d4d4d4` |
-| Headings   | `#e8e8e8` |
-| Muted      | `#888`, `#999`, `#777` (dates, TOC) |
-| Links      | `#a8b4c4` (default), `#fff` (hover) |
-| Card bg    | `#1a1a1a` (blockquotes), `#1e1e1e` (code) |
+| Body text | `#d4d4d4` |
+| Bright (headings, hover, active) | `#e8e8e8` |
+| Muted text (dates, captions, meta) | `#777` – `#999` |
+| Quiet UI (TOC, footer, bullets, ornament) | `#666` |
+| Hairlines | `#222` – `#333` (rules), `#444` (blockquote, separators) |
+| Accent (body links, progress bar) | `#a8b4c4` |
+| Code surface | `#1e1e1e` |
+
+Nothing uses pure `#fff`.
 
 ## Typography
 
-- **Fonts**: Source Serif 4 (body), Playfair Display (page title), JetBrains Mono (code)
-- **CJK fallback**: Noto Serif TC / Source Han Serif TC / PMingLiU, so Traditional Chinese renders in a serif
-- **Body size**: 20px (desktop), 18px (≤980px)
-- **Line height**: 1.65
-- **Paragraphs**: justified, `hyphens: auto`
-- **Headings**: page title 2.7rem (Playfair); in-body h1 1.8rem, h2 1.4rem, h3 1.15rem
-- **Smooth scrolling**: `html { scroll-behavior: smooth }`
-
-## Corners
-
-Sharp everywhere. All `border-radius: 0`.
-
-## Links
-
-- **Body links**: `#a8b4c4` with underline, hover fades to `#fff` over 0.3s
-- **Nav links**: plain small-caps text, 1.15rem, `#888`, `letter-spacing: 0.14em`, separated by `·` (`#555`). Hover `#e8e8e8`; current section `#e8e8e8` with a 1px `#666` underline (set by JS via `aria-current`)
+- **Body**: Source Serif 4, 20px (18px ≤980px), line-height 1.65
+- **Display**: Playfair Display 400 for the page title (2.7rem, 2.1rem mobile), `h1` and `h2`
+- **h3**: Source Serif 4 bold, 1.1rem
+- **Code**: JetBrains Mono, 0.85rem
+- **CJK fallback**: Noto Serif TC / Source Han Serif TC / PMingLiU
+- **Meta text** (nav, dates, cites, table headers, footer, blog-index dates): `font-variant: all-small-caps` with `letter-spacing` 0.08–0.14em
+- **Paragraphs**: justified with `hyphens: auto` on desktop; left-aligned on ≤980px (narrow columns make rivers)
 
 ## Navigation
 
-- Centered row of text links, no boxes, no border
-- Always visible, including mobile (gap shrinks at ≤980px); no hamburger toggle
+- Centered row of all-small-caps text links, `#888`, separated by `·` in `#555`
+- Hover → `#e8e8e8`; current section → `#e8e8e8` + 1px `#666` underline (JS sets `aria-current`; blog posts count as "blog")
+- Same on mobile, no hamburger
 
 ## Ornament
 
-- Thin rule under the nav: two hairlines fading outward, a small outlined diamond and two dots in the middle. `#666`, 15rem wide (max 70%)
+- Under the nav: two hairlines fading outward, a small outlined diamond and two dots. `#666`, 15rem (max 70%)
+- The same `· ◇ ·` motif is reused for `<hr>` section breaks and the `◆ ◇ ·` list bullets
 
-## Titles
+## Page Title Block
 
-- Centered, Playfair Display, 2.7rem
+- Centered Playfair title
 - Optional subtitle: italic, `#999`, 1.1rem
-- Optional date: italic, `#777`, 0.85rem
+- Optional date: all-small-caps, `#777`; ISO date in frontmatter is rendered as "February 14, 2026" by JS (`<time datetime>` keeps the ISO value)
 
-## Blockquotes
+## Links
 
-- Centered text, italic, `#aaa` color; all turns `#fff` on hover
-- Dark card background (`#1a1a1a`), no left border
-- Decorative curly quotes (top-left, bottom-right) in `#888`
-- Attributions: wrap in `<cite>`, right-aligned
-
-## Layout
-
-- **CSS Grid**: 3-column grid on `body` — side gutters absorb extra space, center column holds content
-- **Content column**: `min(47rem, 100% - 3rem)` — caps at ~940px, shrinks on narrow viewports
-- **Gutters**: `minmax(1.5rem, 1fr)` desktop, `minmax(1rem, 1fr)` mobile
-- **Child placement**: `body > * { grid-column: content }`, use `.full-bleed` class for `grid-column: full`
-
-## Code
-
-- Font: JetBrains Mono, 0.85rem
-- Background: `#1e1e1e`, syntax theme `breezedark`
-- **Copy button**: inline SVG icon (two overlapping rectangles), appears on hover (top-right corner). `#1e1e1e` bg, `1px solid #888` border. Hover inverts to white bg. Shows checkmark on copy, reverts after 1.5s
-
-## Math
-
-- Rendered client-side with KaTeX; CSS/JS are only loaded on pages that contain math
-
-## Images
-
-- Per-article folders: `content/blog/images/<article-slug>/`
-- Article slug = filename without `.md` (e.g., `2026-02-14-hamming`)
-- Sharp corners, full-width max, auto height
-- Click to open in a lightbox (Esc closes, ←/→ navigate)
-
-## Back-to-Top Button
-
-- Fixed bottom-right, square
-- `#121212` bg, `1px solid #fff` border, white arrow
-- Hover inverts: white bg, `#121212` text
-- Appears after 300px scroll
-
-## Reading Progress Bar
-
-- 3px `#888` bar fixed at the top, width follows scroll position
-
-## Table of Contents
-
-- Fixed sidebar in the left margin, `top: 2rem`
-- Generated by JS from `<h2>` and `<h3>` elements in `<main>` (only when there are 2+)
-- `h3` entries indented with `padding-left: 1rem`
-- Links: `#777` default, `#fff` on hover/active section, no underline
-- Long entries fade out and scroll (marquee) on hover
-- **Only visible on wide viewports** (`min-width: 1400px`)
-
-## Heading Anchors
-
-- `#` after each h2/h3, `#666`; clicking copies the section URL
+- Body: `#a8b4c4`, 1px underline at 40% opacity, offset 0.2em; hover → `#e8e8e8`
+- Footnote refs/back-links: no underline
 
 ## Lists
 
-- Unordered: `★` (level 1), `☆` (level 2), `✦` (level 3)
-- Ordered: standard numbering
+- Unordered bullets: `◆` (level 1), `◇` (level 2), `·` (level 3), `#666`
+- Ordered: standard numbers, markers `#888`
+
+## Blockquotes
+
+- 1px `#444` left rule, no background, italic `#b4b4b4`, left-aligned
+- Attribution: `<cite>`, all-small-caps, `#777`
+
+## Code
+
+- `#1e1e1e` surface, `breezedark` highlighting
+- Copy button (on hover): 2rem square, `1px #333` border, `#888` icon; hover → `#e8e8e8` icon, `#888` border. Checkmark for 1.5s after copying
+
+## Tables
+
+- Hairline `#2a2a2a` row rules; header all-small-caps with a `#666` rule
+
+## Figures
+
+- Centered, max-width 100%, italic `#888` caption at 0.8rem
+- Click to open the lightbox (Esc closes, ←/→ navigate)
+
+## Footnotes
+
+- Separated by a `#333` hairline; 0.85rem, `#999`
+
+## Heading Anchors
+
+- `#` after each h2/h3, hidden until the heading is hovered; click copies the section URL
+
+## Table of Contents
+
+- Fixed left sidebar at ≥1400px, built from h2/h3 (when there are 2+)
+- 0.85rem, `#666`; hover / current section `#e8e8e8`; long items fade and marquee on hover
+
+## Floating UI
+
+- **Progress bar**: 2px accent `#a8b4c4` at 60% opacity
+- **Back to top**: 2.5rem square, `#121212` bg, `1px #333` border, `#888` arrow; hover brightens like the copy button; appears after 300px
+
+## Blog Index
+
+- `pageclass: blog-index` in `content/blog.md` frontmatter adds a body class
+- Each post is a row: title (`#d4d4d4`, no underline) left, date (`<span class="post-date">`, all-small-caps `#777`) right, `#222` hairline between rows
+- Year headings are Playfair `h2`
 
 ## Footer
 
-- Rendered only when the page has `author`
-- Centered, small text (`0.8rem`), `#666`, no border
+- `#2a2a2a` hairline on top, all-small-caps `#666`: author `·` rss
+
+## Layout
+
+- 3-column CSS grid on `body`; content column `min(47rem, 100% - 3rem)`; `.full-bleed` spans the full width
 
 ## Scaffolding
 
 New posts: `./scripts/new-post.sh YYYY-MM-DD "Post Title" [slug]`
-Creates `content/blog/YYYY-MM-DD-slug.md` and `content/blog/images/YYYY-MM-DD-slug/`.
+Creates `content/blog/YYYY-MM-DD-slug.md`, `content/blog/images/YYYY-MM-DD-slug/`, and a blog-index row.

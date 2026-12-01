@@ -64,7 +64,7 @@ Manually:
 4. Add a link to the post in `content/blog.md`:
 
    ```markdown
-   - [Post Title](blog/YYYY-MM-DD-slug.html) — Month Day
+   - [Post Title](blog/YYYY-MM-DD-slug.html) <span class="post-date">Month Day</span>
    ```
 
 5. Run `make` to build, or `make serve` to build and preview at `localhost:8000`.
@@ -138,17 +138,17 @@ The pattern rule: any `.html` in the output depends on its corresponding `.md`, 
 | Reset & Base | Box-sizing, fonts (incl. CJK fallback), background, grid layout |
 | Headings | h1–h6 sizing and spacing |
 | Paragraphs & Inline | Paragraph margins, bold/italic |
-| Links | `#a8b4c4`, hover `#fff` |
+| Links | `#a8b4c4`, soft underline, hover `#e8e8e8` |
 | Navigation | Small-caps text links with `·` separators |
 | Ornament | Fading hairline rule with a diamond |
 | Article Header | Title, subtitle, date styling |
-| Lists | Star bullets, spacing |
-| Blockquotes | Card background, curly quotes |
+| Lists | `◆ ◇ ·` bullets, muted numbers |
+| Blockquotes | Hairline left rule, italic |
 | Code | Inline code, code blocks, copy button |
 | KaTeX overflow | Horizontal scroll for wide equations |
 | Horizontal Rule | Subtle divider |
-| Footnotes | Smaller, muted text |
-| Footer | Centered, muted |
+| Footnotes | Hairline separator, smaller muted text |
+| Footer | Author · RSS, small caps |
 | Tables | Full-width, minimal borders |
 | Figures | Centered images with captions |
 | Epigraph | Centered opening quote |
@@ -156,6 +156,7 @@ The pattern rule: any `.html` in the output depends on its corresponding `.md`, 
 | Reading Progress Bar | Top scroll indicator |
 | Back to Top | Floating bottom-right button |
 | Table of Contents | Left sidebar (≥1400px) |
+| Blog Index | Title/date rows (`pageclass: blog-index`) |
 | Responsive | Adjustments at ≤980px |
 | Lightbox | Full-screen image viewer |
 
