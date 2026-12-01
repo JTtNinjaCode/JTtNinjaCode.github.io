@@ -210,8 +210,8 @@ nav a[aria-current="page"] {
 }
 
 .ornament svg {
-    width: 15rem;
-    max-width: 70%;
+    width: 24rem;
+    max-width: 90%;
     height: auto;
 }
 
@@ -538,7 +538,7 @@ footer {
     margin-top: 2.5rem;
     padding: 1.5rem 0 1rem;
     /* Short centred rule matching the ornament's width: the page's bookends */
-    background: var(--fade-rule-mid) top center / min(15rem, 70%) 1px no-repeat;
+    background: var(--fade-rule-mid) top center / min(24rem, 90%) 1px no-repeat;
     font-size: 1rem;
     color: #666;
     text-align: center;

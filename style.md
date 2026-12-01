@@ -77,7 +77,7 @@ Every rule fades out at its ends, like the ornament's lines (long fades: solid o
 
 ## Ornament
 
-- Under the nav: two hairlines fading outward, a small outlined diamond and two dots. `#666`, 15rem (max 70%)
+- Under the nav: two hairlines fading outward, a small outlined diamond and two dots. `#666`, 24rem (max 90%)
 - Static; brightens to `#bbb` on hover. The same `· ◇ ·` shape is reused for section breaks, the TOC marker, the back-to-top button and the `◆ ◇ ·` list bullets (see Diamond Motif)
 
 ## Page Title Block
@@ -127,7 +127,7 @@ Every rule fades out at its ends, like the ornament's lines (long fades: solid o
 
 - Fixed left sidebar (11.6rem wide, `left: 0.9rem`). The current entry's text and vertical rule follow the scroll immediately (so the focus visibly moves), and once lit an entry stays lit for at least 380ms (`li.lit`) so its rule always grows all the way before retracting, even when scrolling fast; at the bottom of the page the last entry counts as current; its diamond only surfaces once scrolling has settled for 180ms (`li.active.settled`), so a smooth scroll from a TOC click doesn't flash diamonds on every entry it passes. The diamond means *current position* only: hovering an entry brightens its text and grows the rule, but never shows a diamond at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
 - The first entry is the page title, styled exactly like the other entries (links to `#top`); it is current until the first section is reached, so **exactly one entry is always lit**.
-- 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Hovered entries brighten to `#e8e8e8` immediately; the current entry's text turns `#e8e8e8` together with its diamond, only once scrolling has settled (it stays grey while scrolling). A **single** vertical rule (`.toc-indicator`, fading at both ends) moves to the current entry, driven by a critically damped spring in JS (so changing targets bend smoothly instead of restarting an eased transition, which looked jerky with sections of uneven length). Clicking an entry sends the rule straight there and holds it until the page arrives (released on arrival, user wheel/touch/key, or after 3s). A small diamond (0.36rem) surfaces left of the rule only for the current entry and only once scrolling has settled (180ms); hover never shows a diamond. At the page bottom the last entry counts as current. Long items fade and marquee on hover (inside `.toc-clip`)
+- 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Hovered entries brighten to `#e8e8e8` immediately; the current entry's text turns `#e8e8e8` together with its diamond, only once scrolling has settled (it stays grey while scrolling). A **single** vertical rule (`.toc-indicator`, fading at both ends) moves to the current entry, driven by a critically damped spring in JS (so changing targets bend smoothly instead of restarting an eased transition, which looked jerky with sections of uneven length). A clicked entry becomes current immediately and stays current (even on short pages where its heading can't scroll to the top) until the reader scrolls by hand (wheel/touch/key). A small diamond (0.36rem) surfaces left of the rule only for the current entry and only once scrolling has settled (180ms); hover never shows a diamond. At the page bottom the last entry counts as current. Long items fade and marquee on hover (inside `.toc-clip`)
 
 ## Floating UI
 
