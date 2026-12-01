@@ -17,6 +17,15 @@ One quiet, book-like system: dark page, serif type, hairline rules, a single coo
 
 Nothing uses pure `#fff` at rest; it appears only as a hover peak (blog-index titles).
 
+## Chinese (`lang: zh-Hant`)
+
+- Font: **Noto Serif TC** (思源宋體 / Source Han Serif, the companion of Source Serif 4), loaded from Google Fonts in unicode-range slices, so only the glyphs a page uses are downloaded. Han glyphs fall through to it from Source Serif 4 (body) and Playfair Display (headings); Latin and digits stay in the Latin fonts
+- Line-height 1.85 (vs 1.6), tracking 0.03em on body text, 0.06em on headings
+- No italics: `<em>` becomes emphasis dots under the characters (著重號); blockquotes, subtitles and captions are upright
+- Justified on desktop, left-aligned on ≤980px (mixed CJK/Latin lines stretch badly in narrow columns)
+- Post dates render as `2026年12月2日`
+- Test page: `content/blog/2026-12-02-chinese-typography.md` (千字文, 桃花源記, 論語 — all public domain)
+
 ## Interaction
 
 Everything decorative or secondary is muted at rest and brightens on hover (0.3–0.4s): nav links, ornament, list bullets, blockquotes (text → `#e8e8e8`, rule → accent, cite brightens), figure captions, table rows (with `#181818` row tint), blog-index rows (title, date and rule together), title-block subtitle/date, footer, TOC, heading anchors.
@@ -47,7 +56,7 @@ Every rule fades out at its ends, like the ornament's lines, so it reads as a dr
 - **Display**: Playfair Display 400 for the page title (2.7rem, 2.1rem mobile), `h1` and `h2`
 - **h3**: Source Serif 4 bold, 1.1rem
 - **Code**: JetBrains Mono, 0.9rem
-- **CJK fallback**: Noto Serif TC / Source Han Serif TC / PMingLiU
+- **CJK**: Noto Serif TC (web font), see Chinese section
 - **Meta text** (nav, dates, cites, table headers, footer, blog-index dates): `font-variant: all-small-caps` with `letter-spacing` 0.08–0.14em
 - **Paragraphs**: justified with `hyphens: auto` on desktop; left-aligned on ≤980px (narrow columns make rivers). `text-wrap: pretty` on paragraphs/lists/quotes/captions, `text-wrap: balance` on headings
 - **Browser chrome**: `color-scheme: dark`, `scrollbar-color: #3a3a3a #121212`, selection `rgba(168,180,196,.3)` with white text

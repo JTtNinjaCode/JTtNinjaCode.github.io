@@ -33,7 +33,7 @@ html {
 body {
     background-color: #121212;
     color: #d4d4d4;
-    font-family: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Noto Serif TC', 'Noto Serif CJK TC', 'Source Han Serif TC', 'PMingLiU', serif;
+    font-family: 'Source Serif 4', 'Source Serif Pro', 'Noto Serif TC', 'Noto Serif CJK TC', 'Source Han Serif TC', Georgia, serif;
     line-height: 1.6;
     font-variant-ligatures: common-ligatures;
     display: grid;
@@ -77,7 +77,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1, h2 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Playfair Display', 'Noto Serif TC', 'Noto Serif CJK TC', Georgia, serif;
     font-weight: 400;
     letter-spacing: 0.01em;
 }
@@ -231,7 +231,7 @@ main > :first-child {
 }
 
 header.title-block h1 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Playfair Display', 'Noto Serif TC', 'Noto Serif CJK TC', Georgia, serif;
     font-weight: 400;
     font-size: 2.7rem;
     letter-spacing: 0.02em;
@@ -1034,6 +1034,49 @@ h3:hover .heading-anchor,
     color: #e8e8e8;
 }
 
+/* === Chinese (lang="zh-Hant") === */
+
+/*
+ * CJK text: Noto Serif TC (Source Han Serif, the companion of Source Serif)
+ * handles the Han glyphs while Latin stays in Source Serif 4. Chinese has no
+ * italics, so emphasis uses traditional emphasis dots and italic UI text is
+ * set upright; lines get more leading and a little tracking.
+ */
+html:lang(zh) body {
+    line-height: 1.85;
+}
+
+html:lang(zh) main p,
+html:lang(zh) main li,
+html:lang(zh) blockquote,
+html:lang(zh) td {
+    letter-spacing: 0.03em;
+}
+
+html:lang(zh) p {
+    hyphens: manual;
+}
+
+html:lang(zh) h1,
+html:lang(zh) h2,
+html:lang(zh) h3 {
+    letter-spacing: 0.06em;
+}
+
+html:lang(zh) em {
+    font-style: normal;
+    -webkit-text-emphasis: filled dot;
+    text-emphasis: filled dot;
+    -webkit-text-emphasis-position: under;
+    text-emphasis-position: under right;
+}
+
+html:lang(zh) blockquote,
+html:lang(zh) header.title-block .subtitle,
+html:lang(zh) figcaption {
+    font-style: normal;
+}
+
 /* === Responsive === */
 
 @media (max-width: 980px) {
@@ -1060,6 +1103,11 @@ h3:hover .heading-anchor,
     p {
         text-align: left;
         hyphens: manual;
+    }
+
+    /* Mixed CJK/Latin lines get stretched gaps when justified on a narrow column */
+    html:lang(zh) p {
+        text-align: left;
     }
 
     blockquote {
