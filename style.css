@@ -144,12 +144,17 @@ nav {
     letter-spacing: 0.14em;
 }
 
+/* Hit area grows by --hit-x/--hit-y on every side; equal negative
+   margins keep the layout exactly where it was */
 nav a {
+    --hit-x: 0.6rem;
+    --hit-y: 0.45rem;
     position: relative;
     font-size: 1.25rem;
     color: #888;
     text-decoration: none;
-    padding-bottom: 0.15rem;
+    padding: var(--hit-y) var(--hit-x) calc(var(--hit-y) + 0.15rem);
+    margin: calc(-1 * var(--hit-y)) calc(-1 * var(--hit-x));
     transition: color 0.3s;
 }
 
@@ -157,9 +162,9 @@ nav a {
 nav a::after {
     content: "";
     position: absolute;
-    left: -0.35em;
-    right: -0.2em;
-    bottom: 0;
+    left: calc(var(--hit-x) - 0.35em);
+    right: calc(var(--hit-x) - 0.2em);
+    bottom: var(--hit-y);
     height: 1px;
     background: linear-gradient(90deg, transparent, #999 30%, #999 70%, transparent);
     opacity: 0;
@@ -177,7 +182,7 @@ nav a[aria-current="page"]::after {
 nav a + a::before {
     content: "·";
     position: absolute;
-    left: -1.25rem;
+    left: calc(var(--hit-x) - 1.25rem);
     color: #555;
     pointer-events: none;
 }
@@ -506,7 +511,17 @@ hr:hover::after {
 
 a.footnote-ref,
 a.footnote-back {
+    position: relative;
     text-decoration: none;
+}
+
+/* Tiny targets get an invisible, larger hit area */
+a.footnote-ref::after,
+a.footnote-back::after,
+.heading-anchor::after {
+    content: "";
+    position: absolute;
+    inset: -0.4em -0.35em;
 }
 
 .footnotes hr {
@@ -641,6 +656,7 @@ figure:hover figcaption {
 /* === Heading Anchors === */
 
 .heading-anchor {
+    position: relative;
     margin-left: 0.35rem;
     font-size: 0.7em;
     /* § hangs below the baseline; lift it so it centres on the letters */
@@ -942,6 +958,17 @@ h3:hover .heading-anchor,
     display: inline-block;
 }
 
+/* Invisible hit area: the whole row (marker zone included) and half the
+   gap above and below, so there is no dead space between entries */
+#toc a::after {
+    content: "";
+    position: absolute;
+    top: -0.2rem;
+    bottom: -0.2rem;
+    left: 0;
+    right: 0;
+}
+
 #toc li:hover a,
 #toc li.active.settled a {
     color: #e8e8e8;
@@ -1012,6 +1039,13 @@ h3:hover .heading-anchor,
     color: #d4d4d4;
     text-decoration: none;
     transition: color 0.3s;
+}
+
+/* The whole row is clickable */
+:is(.blog-index main, .recent-posts) li a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 :is(.blog-index main, .recent-posts) li:hover a {
@@ -1149,7 +1183,7 @@ html:lang(zh) figcaption {
     }
 
     nav a + a::before {
-        left: -1rem;
+        left: calc(var(--hit-x) - 1rem);
     }
 
     #back-to-top {

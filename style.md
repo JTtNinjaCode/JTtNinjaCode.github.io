@@ -2,6 +2,10 @@
 
 One quiet, book-like system: dark page, serif type, hairline rules, a single cool accent. No filled buttons, no white boxes, no rounded corners. Interactive things start muted and brighten on hover.
 
+## Hit Areas
+
+Click targets are larger than they look, without moving anything: nav links use padding plus equal negative margins (`--hit-x`, `--hit-y`); TOC entries, blog-index/recent rows, `§` anchors and footnote markers use an invisible absolutely positioned `::after`. A TOC entry covers its whole row (marker zone included) and overlaps its neighbours, so the TOC has no dead space.
+
 ## Units
 
 Sizes are relative: the root font size is a percentage (`150%`, `112.5%` on small screens) so the reader's browser font setting scales the whole site; everything else is `rem`/`em`, and breakpoints are in `em`. The only pixel values are 1px hairlines (they should stay the thinnest line the screen can draw) and positions JS measures at runtime.
