@@ -20,6 +20,14 @@ html {
     font-size: 24px;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Dark native UI: scrollbars, form controls */
+    color-scheme: dark;
+    scrollbar-color: #3a3a3a #121212;
+}
+
+::selection {
+    background: rgba(168, 180, 196, 0.3);
+    color: #fff;
 }
 
 body {
@@ -34,7 +42,15 @@ body {
         [content-start] min(44.4rem, 100% - 3rem)
         [content-end] minmax(1.5rem, 1fr)
         [full-end];
+    /* nav, ornament, title, main (stretches), footer: footer sits at the bottom on short pages */
+    grid-template-rows: auto auto auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100dvh;
     padding: 1rem 0;
+}
+
+footer {
+    align-self: end;
 }
 
 body > * {
@@ -66,6 +82,11 @@ h1, h2 {
     letter-spacing: 0.01em;
 }
 
+h1, h2, h3,
+header.title-block h1 {
+    text-wrap: balance;
+}
+
 h1 { font-size: 1.8rem; }
 h2 { font-size: 1.55rem; margin-top: 2.5rem; }
 h3 { font-size: 1.1rem; }
@@ -77,6 +98,11 @@ p {
     text-align: justify;
     hyphens: auto;
     -webkit-hyphens: auto;
+}
+
+/* Avoid one-word last lines and reduce gappy justified lines */
+p, li, blockquote, figcaption {
+    text-wrap: pretty;
 }
 
 strong {
@@ -251,7 +277,7 @@ ul > li::before {
     left: -1.4em;
     font-size: 0.5em;
     color: #666;
-    top: 0.75em;
+    top: 1.05em;
 }
 
 li > ul > li::before {
@@ -373,8 +399,16 @@ pre code {
 
 div.sourceCode {
     position: relative;
-    background-color: #1e1e1e;
+    /* Surface fades out at the left and right edges, like the hairlines */
+    background: linear-gradient(90deg, transparent, #1e1e1e 2.5rem, #1e1e1e calc(100% - 2.5rem), transparent);
     border-radius: 0;
+}
+
+div.sourceCode pre,
+div.sourceCode pre.sourceCode {
+    background: transparent;
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
 }
 
 .copy-btn {
@@ -589,10 +623,8 @@ figure:hover figcaption {
 /* === Heading Anchors === */
 
 .heading-anchor {
-    margin-left: 0.2rem;
-    font-family: 'Noto Serif TC', 'Noto Serif CJK TC', 'Source Han Serif TC', serif;
-    font-size: 0.8em;
-    vertical-align: 0.1em;
+    margin-left: 0.35rem;
+    font-size: 0.75em;
     color: #555;
     text-decoration: none;
     opacity: 0;
@@ -912,11 +944,11 @@ h3:hover .heading-anchor,
 
 /* === Blog Index === */
 
-.blog-index main ul {
+:is(.blog-index main, .recent-posts) ul {
     padding-left: 0;
 }
 
-.blog-index main li {
+:is(.blog-index main, .recent-posts) li {
     display: flex;
     align-items: baseline;
     gap: 1rem;
@@ -925,8 +957,8 @@ h3:hover .heading-anchor,
 }
 
 /* Row rule: dim fading line, with a brighter copy that fades in on hover */
-.blog-index main li::before,
-.blog-index main li::after {
+:is(.blog-index main, .recent-posts) li::before,
+:is(.blog-index main, .recent-posts) li::after {
     content: "";
     position: absolute;
     left: 0;
@@ -938,34 +970,34 @@ h3:hover .heading-anchor,
     transition: opacity 0.3s;
 }
 
-.blog-index main li::after {
+:is(.blog-index main, .recent-posts) li::after {
     background: var(--fade-rule);
 }
 
-.blog-index main li::before {
+:is(.blog-index main, .recent-posts) li::before {
     background: linear-gradient(90deg, transparent, #555 18%, #555 82%, transparent);
     opacity: 0;
 }
 
-.blog-index main li:hover::before {
+:is(.blog-index main, .recent-posts) li:hover::before {
     opacity: 1;
 }
 
-.blog-index main li a {
+:is(.blog-index main, .recent-posts) li a {
     color: #d4d4d4;
     text-decoration: none;
     transition: color 0.3s;
 }
 
-.blog-index main li:hover a {
+:is(.blog-index main, .recent-posts) li:hover a {
     color: #fff;
 }
 
-.blog-index main li a:hover {
+:is(.blog-index main, .recent-posts) li a:hover {
     color: #e8e8e8;
 }
 
-.blog-index .post-date {
+:is(.blog-index, .recent-posts) .post-date {
     margin-left: auto;
     color: #777;
     font-size: 1.05rem;
@@ -975,8 +1007,31 @@ h3:hover .heading-anchor,
     transition: color 0.3s;
 }
 
-.blog-index main li:hover .post-date {
+:is(.blog-index main, .recent-posts) li:hover .post-date {
     color: #bbb;
+}
+
+/* Home page: recent posts + link to the full index */
+.recent-posts {
+    margin-bottom: 1.25rem;
+}
+
+.recent-posts .all-posts {
+    display: inline-block;
+    margin-top: 0.9rem;
+    color: #777;
+    text-decoration: none;
+    font-variant: all-small-caps;
+    letter-spacing: 0.12em;
+    transition: color 0.3s;
+}
+
+.recent-posts .all-posts::after {
+    content: " \2192";
+}
+
+.recent-posts .all-posts:hover {
+    color: #e8e8e8;
 }
 
 /* === Responsive === */

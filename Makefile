@@ -11,13 +11,13 @@ IMG_TARGETS := $(patsubst $(SRCDIR)/%,$(OUTDIR)/%,$(IMAGES))
 STALE = $(filter-out $(TARGETS) $(IMG_TARGETS) $(OUTDIR)/style.css,\
           $(shell find $(OUTDIR) -type f 2>/dev/null))
 
-PANDOC_FLAGS := --standalone --template=$(TEMPLATE) --highlight-style=breezedark --katex
+PANDOC_FLAGS := --standalone --template=$(TEMPLATE) --highlight-style=syntax.theme --katex
 
 .PHONY: all clean serve prune
 
 all: prune $(TARGETS) $(OUTDIR)/style.css $(IMG_TARGETS)
 
-$(OUTDIR)/%.html: $(SRCDIR)/%.md $(TEMPLATE)
+$(OUTDIR)/%.html: $(SRCDIR)/%.md $(TEMPLATE) syntax.theme
 	@mkdir -p $(dir $@)
 	pandoc $(PANDOC_FLAGS) -o $@ $<
 

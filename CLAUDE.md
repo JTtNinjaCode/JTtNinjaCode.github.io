@@ -25,7 +25,7 @@ Static site generator built on Pandoc + Make. Source Markdown in `content/` buil
 
 **Build pipeline:** `content/**/*.md` → Pandoc + `template.html` → `build/**/*.html`
 
-Pandoc flags: `--standalone --template=template.html --highlight-style=breezedark --katex`
+Pandoc flags: `--standalone --template=template.html --highlight-style=syntax.theme --katex`
 
 Client-side JS lives inline in `template.html` (progress bar, TOC, heading anchors, code copy, lightbox, current-page nav highlight). Literal `$` in template JS must be written `$$`. KaTeX is loaded only when the page has math (`$if(math)$`).
 
@@ -51,6 +51,10 @@ root: "../"               # "../" for blog posts, "" for top-level pages
 `template.html` uses Pandoc's `$variable$` syntax. Key variables: `$title$`/`$pagetitle$`, `$subtitle$`, `$date$`, `$description$`, `$author$`, `$lang$`, `$root$`, `$body$`, `$math$`. Conditionals: `$if(variable)$...$endif$`.
 
 To add a top-level page: create `content/pagename.md` with `root: ""` and add a nav link in the `<nav>` section of `template.html`.
+
+## Syntax Highlighting
+
+`syntax.theme` is a skylighting JSON theme in the site palette (muted: keywords in the accent, strings warm grey, comments dim italic). Colors must be 6-digit hex; token names must be valid (`Other`, not `Others`), or pandoc fails with "Could not read highlighting theme". Its background is null so `style.css` controls the code surface.
 
 ## Styling
 

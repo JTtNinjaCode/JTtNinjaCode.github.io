@@ -46,10 +46,11 @@ Every rule fades out at its ends, like the ornament's lines, so it reads as a dr
 - **Body**: Source Serif 4, 24px desktop (matches IEEE Spectrum's article body), 18px ≤980px; line-height 1.6
 - **Display**: Playfair Display 400 for the page title (2.7rem, 2.1rem mobile), `h1` and `h2`
 - **h3**: Source Serif 4 bold, 1.1rem
-- **Code**: JetBrains Mono, 0.85rem
+- **Code**: JetBrains Mono, 0.9rem
 - **CJK fallback**: Noto Serif TC / Source Han Serif TC / PMingLiU
 - **Meta text** (nav, dates, cites, table headers, footer, blog-index dates): `font-variant: all-small-caps` with `letter-spacing` 0.08–0.14em
-- **Paragraphs**: justified with `hyphens: auto` on desktop; left-aligned on ≤980px (narrow columns make rivers)
+- **Paragraphs**: justified with `hyphens: auto` on desktop; left-aligned on ≤980px (narrow columns make rivers). `text-wrap: pretty` on paragraphs/lists/quotes/captions, `text-wrap: balance` on headings
+- **Browser chrome**: `color-scheme: dark`, `scrollbar-color: #3a3a3a #121212`, selection `rgba(168,180,196,.3)` with white text
 
 ## Navigation
 
@@ -75,7 +76,7 @@ Every rule fades out at its ends, like the ornament's lines, so it reads as a dr
 
 ## Lists
 
-- Unordered bullets: `◆` (level 1), `◇` (level 2), `·` (level 3), `#666`
+- Unordered bullets: `◆` (level 1), `◇` (level 2), `·` (level 3), `#666`, vertically centred on the x-height
 - Ordered: standard numbers, markers `#888`
 
 ## Blockquotes
@@ -85,7 +86,7 @@ Every rule fades out at its ends, like the ornament's lines, so it reads as a dr
 
 ## Code
 
-- `#1e1e1e` surface, `breezedark` highlighting
+- `#1e1e1e` surface that fades out at the left and right edges (2.5rem); custom `syntax.theme`: keywords `#a8b4c4`, types/builtins `#c3ccd6`, functions `#e2e2e2`, strings `#c8b89a`, numbers `#d2bf99`, comments `#6e6e6e` italic, operators `#9a9a9a`. No error highlighting (so Makefile tabs aren't flagged)
 - Copy button (shown when the block is hovered): 2rem square, `1px #333` border, `#888` icon; hover → `#e8e8e8` icon, `#888` border. No motif animation. ✓ for 1.5s after copying
 
 ## Tables
@@ -103,11 +104,11 @@ Every rule fades out at its ends, like the ornament's lines, so it reads as a dr
 
 ## Heading Anchors
 
-- Fullwidth `＃` (U+FF03, Noto Serif TC loaded as a one-glyph subset) after each h2/h3 at 0.8em, hidden until the heading is hovered; click copies the section URL
+- `§` (section sign) in the heading's own font (Playfair), 0.75em, `#555`, after each h2/h3; hidden until the heading is hovered; click copies the section URL
 
 ## Table of Contents
 
-- Fixed left sidebar (11.6rem wide, `left: 0.9rem`) at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
+- Fixed left sidebar (11.6rem wide, `left: 0.9rem`). The current-section marker updates only after scrolling settles (150ms), so clicking an entry doesn't flash every entry passed on the way at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
 - 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Diamond marker 0.36rem (1px outline); the vertical rule fades at both ends. The hovered entry and the current section turn `#e8e8e8`, a short vertical rule grows in at their left, and a small diamond surfaces to the left of the rule. Long items fade and marquee on hover (inside `.toc-clip`, so the markers stay put)
 
 ## Floating UI
@@ -118,10 +119,13 @@ Every rule fades out at its ends, like the ornament's lines, so it reads as a dr
 ## Blog Index
 
 - `pageclass: blog-index` in `content/blog.md` frontmatter adds a body class
+- The home page has `<div id="recent-posts" class="recent-posts">`; JS fetches `blog.html`, copies the first three rows (same row style) and adds an "all posts →" link
 - Each post is a row: title (`#d4d4d4`, no underline) left, date (`<span class="post-date">`, all-small-caps `#777`) right, `#222` hairline between rows
 - Year headings are Playfair `h2`
 
 ## Footer
+
+- Always at the bottom of the viewport on short pages (body grid rows `auto auto auto 1fr auto`, `min-height: 100dvh`)
 
 - `#2a2a2a` hairline on top, all-small-caps `#666` author name; omitted when the page has no `author`
 

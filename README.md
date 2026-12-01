@@ -19,6 +19,7 @@ A static site built with Pandoc, Make, and plain CSS. No frameworks, no package 
 │   ├── new-post.sh       # Scaffold a post + update blog index
 │   └── delete-post.sh    # Remove a post and its built output
 ├── template.html         # Pandoc HTML template (+ inline JS)
+├── syntax.theme          # Code highlighting colors
 ├── style.css             # All styles
 ├── style.md              # Design system spec
 ├── Makefile              # Build system
@@ -73,7 +74,7 @@ Manually:
 
 - `--standalone` — Produces a complete HTML document (with `<html>`, `<head>`, etc.) rather than a fragment.
 - `--template=template.html` — Uses our custom template instead of Pandoc's default.
-- `--highlight-style=breezedark` — Syntax highlighting theme for code blocks.
+- `--highlight-style=syntax.theme` — Custom muted syntax-highlighting theme (`syntax.theme`) matching the site palette.
 - `--katex` — Emits math as `<span class="math">` and sets the `math` variable, which the template uses to load KaTeX only when needed.
 
 Pandoc supports standard Markdown plus extensions: footnotes (`[^1]`), tables, fenced code blocks with language hints, definition lists, and more. See the [Pandoc Markdown docs](https://pandoc.org/MANUAL.html#pandocs-markdown) for the full list.

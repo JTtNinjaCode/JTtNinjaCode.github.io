@@ -16,8 +16,7 @@ $endif$
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&text=%EF%BC%83&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${root}style.css?v=10">
+    <link rel="stylesheet" href="${root}style.css?v=23">
 $if(math)$
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -195,7 +194,10 @@ $endif$
             document.body.appendChild(toc);
 
             var tocLinks = toc.querySelectorAll('a');
-            window.addEventListener('scroll', function() {
+            // Update the marker only after scrolling settles, so a smooth
+            // scroll from a TOC click doesn't flash every entry it passes.
+            var tocTimer = null;
+            function updateToc() {
                 var scrollPos = window.scrollY + 120;
                 var current = '';
                 headings.forEach(function(h) {
@@ -208,7 +210,12 @@ $endif$
                     link.classList.toggle('active', on);
                     link.closest('li').classList.toggle('active', on);
                 });
+            }
+            window.addEventListener('scroll', function() {
+                clearTimeout(tocTimer);
+                tocTimer = setTimeout(updateToc, 150);
             });
+            updateToc();
         }
 
         // Append anchor symbols AFTER TOC is built
@@ -216,7 +223,7 @@ $endif$
             var a = document.createElement('a');
             a.href = '#' + h.id;
             a.className = 'heading-anchor';
-            a.textContent = '\uFF03';  // fullwidth #
+            a.textContent = '\u00A7';  // section sign
             a.setAttribute('aria-label', 'Copy link to this section');
             a.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -335,6 +342,27 @@ $endif$
                 t.textContent = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
             }
         });
+
+        // Home page: show the three most recent posts from the blog index
+        var recent = document.getElementById('recent-posts');
+        if (recent && window.fetch) {
+            fetch('${root}blog.html').then(function(r) { return r.text(); }).then(function(html) {
+                var doc = new DOMParser().parseFromString(html, 'text/html');
+                var ul = document.createElement('ul');
+                ul.className = 'post-list';
+                [].slice.call(doc.querySelectorAll('main li'), 0, 3).forEach(function(li) {
+                    var a = li.querySelector('a');
+                    a.setAttribute('href', '${root}' + a.getAttribute('href'));
+                    ul.appendChild(document.importNode(li, true));
+                });
+                recent.appendChild(ul);
+                var all = document.createElement('a');
+                all.className = 'all-posts';
+                all.href = '${root}blog.html';
+                all.textContent = 'all posts';
+                recent.appendChild(all);
+            }).catch(function() {});
+        }
 
         // Mark the current section in the nav (blog posts count as "blog")
         var path = window.location.pathname.replace(/\/$$/, '/index.html');
