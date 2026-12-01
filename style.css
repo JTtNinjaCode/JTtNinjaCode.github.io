@@ -21,7 +21,7 @@ body {
     display: grid;
     grid-template-columns:
         [full-start] minmax(1.5rem, 1fr)
-        [content-start] min(37rem, 100% - 3rem)
+        [content-start] min(44.4rem, 100% - 3rem)
         [content-end] minmax(1.5rem, 1fr)
         [full-end];
     padding: 1rem 0;
@@ -875,7 +875,7 @@ h3:hover .heading-anchor,
     80%, 100% { transform: translateX(var(--scroll-distance)); }
 }
 
-@media (min-width: 1520px) {
+@media (min-width: 1720px) {
     #toc {
         display: block;
     }
@@ -949,7 +949,7 @@ h3:hover .heading-anchor,
     body {
         grid-template-columns:
             [full-start] minmax(1rem, 1fr)
-            [content-start] min(37rem, 100% - 2rem)
+            [content-start] min(44.4rem, 100% - 2rem)
             [content-end] minmax(1rem, 1fr)
             [full-end];
         padding: 0.75rem 0;
