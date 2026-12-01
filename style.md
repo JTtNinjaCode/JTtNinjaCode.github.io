@@ -23,7 +23,7 @@ Everything decorative or secondary is muted at rest and brightens on hover (0.3�
 
 ## Typography
 
-- **Body**: Source Serif 4, 20px (18px ≤980px), line-height 1.65
+- **Body**: Source Serif 4, 24px desktop (matches IEEE Spectrum's article body), 18px ≤980px; line-height 1.6
 - **Display**: Playfair Display 400 for the page title (2.7rem, 2.1rem mobile), `h1` and `h2`
 - **h3**: Source Serif 4 bold, 1.1rem
 - **Code**: JetBrains Mono, 0.85rem
@@ -33,7 +33,7 @@ Everything decorative or secondary is muted at rest and brightens on hover (0.3�
 
 ## Navigation
 
-- Centered row of all-small-caps text links (1.5rem), `#888`, separated by `·` in `#555`
+- Centered row of all-small-caps text links (1.25rem = 30px), `#888`, separated by `·` in `#555`
 - Hover → `#e8e8e8`; current section → `#e8e8e8` + 1px `#666` underline (JS sets `aria-current`; blog posts count as "blog")
 - Same on mobile, no hamburger
 
@@ -87,7 +87,7 @@ Everything decorative or secondary is muted at rest and brightens on hover (0.3�
 
 ## Table of Contents
 
-- Fixed left sidebar at ≥1400px, built from h2/h3 (when there are 2+)
+- Fixed left sidebar (10rem wide) at ≥1520px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
 - 0.85rem, `#666`; hover / current section `#e8e8e8`; long items fade and marquee on hover
 
 ## Floating UI
@@ -107,7 +107,7 @@ Everything decorative or secondary is muted at rest and brightens on hover (0.3�
 
 ## Layout
 
-- 3-column CSS grid on `body`; content column `min(47rem, 100% - 3rem)`; `.full-bleed` spans the full width
+- 3-column CSS grid on `body`; content column `min(37rem, 100% - 3rem)` (~890px, ~70 characters per line); `.full-bleed` spans the full width
 
 ## Scaffolding
 

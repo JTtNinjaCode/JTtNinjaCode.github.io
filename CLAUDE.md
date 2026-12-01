@@ -54,7 +54,7 @@ To add a top-level page: create `content/pagename.md` with `root: ""` and add a 
 
 ## Styling
 
-Single file: `style.css`; design spec in `style.md` (keep the two in sync). Color palette: background `#121212`, text `#d4d4d4`, headings `#e8e8e8`, links `#a8b4c4` (hover `#fff`). To change site width, edit the content column `min(47rem, ...)` in `body`'s `grid-template-columns` (and the `@media (max-width: 980px)` copy). After changing `style.css`, bump `?v=` in `template.html` to bust caches.
+Single file: `style.css`; design spec in `style.md` (keep the two in sync). Color palette: background `#121212`, text `#d4d4d4`, headings `#e8e8e8`, links `#a8b4c4` (hover `#fff`). To change site width, edit the content column `min(37rem, ...)` in `body`'s `grid-template-columns` (and the `@media (max-width: 980px)` copy). After changing `style.css`, bump `?v=` in `template.html` to bust caches.
 
 ## Deployment
 

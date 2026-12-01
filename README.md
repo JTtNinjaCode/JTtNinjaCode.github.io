@@ -152,12 +152,12 @@ The pattern rule: any `.html` in the output depends on its corresponding `.md`, 
 | Heading Anchors | `#` links that copy section URLs |
 | Reading Progress Bar | Top scroll indicator |
 | Back to Top | Floating bottom-right button |
-| Table of Contents | Left sidebar (≥1400px) |
+| Table of Contents | Left sidebar (≥1520px) |
 | Blog Index | Title/date rows (`pageclass: blog-index`) |
 | Responsive | Adjustments at ≤980px |
 | Lightbox | Full-screen image viewer |
 
-**To change the site width:** edit `min(47rem, ...)` in `body`'s `grid-template-columns` (also in the `@media (max-width: 980px)` block).
+**To change the site width:** edit `min(37rem, ...)` in `body`'s `grid-template-columns` (also in the `@media (max-width: 980px)` block).
 
 **To change colors:** the palette is inline — background is `#121212`, text is `#d4d4d4`, headings are `#e8e8e8`, links are `#a8b4c4`. See `style.md` for the full design spec. After editing `style.css`, bump `?v=` on its `<link>` in `template.html` so browsers fetch the new version.
 
