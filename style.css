@@ -880,6 +880,15 @@ h3:hover .heading-anchor,
     padding-left: 1.4rem;
 }
 
+#toc .toc-title {
+    margin-bottom: 0.6rem;
+}
+
+#toc .toc-title a {
+    font-family: 'Playfair Display', 'Noto Serif TC', 'Noto Serif CJK TC', Georgia, serif;
+    font-size: 1.05em;
+}
+
 #toc .toc-h3 {
     padding-left: 2.35rem;
 }

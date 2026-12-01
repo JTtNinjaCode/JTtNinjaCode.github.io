@@ -16,7 +16,7 @@ $endif$
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${root}style.css?v=31">
+    <link rel="stylesheet" href="${root}style.css?v=32">
 $if(math)$
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -177,6 +177,21 @@ $endif$
             var toc = document.createElement('div');
             toc.id = 'toc';
             var ul = document.createElement('ul');
+            // First entry is the page title: it is current before the first
+            // section, so some entry is always lit
+            var pageTitle = document.querySelector('header.title-block h1');
+            if (pageTitle) {
+                var tli = document.createElement('li');
+                tli.className = 'toc-title';
+                var ta = document.createElement('a');
+                ta.href = '#top';
+                ta.textContent = pageTitle.textContent;
+                var tclip = document.createElement('span');
+                tclip.className = 'toc-clip';
+                tclip.appendChild(ta);
+                tli.appendChild(tclip);
+                ul.appendChild(tli);
+            }
             headings.forEach(function(h) {
                 var li = document.createElement('li');
                 if (h.tagName === 'H3') li.classList.add('toc-h3');
@@ -212,7 +227,7 @@ $endif$
             }
             function updateToc() {
                 var scrollPos = window.scrollY + 120;
-                var current = '';
+                var current = pageTitle ? 'top' : '';
                 headings.forEach(function(h) {
                     if (h.offsetTop <= scrollPos) {
                         current = h.id;
