@@ -280,31 +280,42 @@ li {
     margin-bottom: 0.4rem;
 }
 
+/*
+ * Round bullets (the diamond is reserved for position and section marks).
+ * Drawn with CSS so size and alignment don't depend on the font;
+ * centred on the first line box (lh), nudged down to the x-height.
+ */
 ul > li::before {
-    content: "◆";
+    --dot: 0.28em;
+    content: "";
     position: absolute;
-    left: -1.4em;
-    font-size: 0.5em;
-    color: #666;
-    top: 1.05em;
+    left: -0.75em;
+    top: calc(0.5lh - var(--dot) / 2 + 0.06em);
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: #666;
+    transition: background-color 0.3s, border-color 0.3s;
 }
 
 li > ul > li::before {
-    content: "◇";
+    background: transparent;
+    border: 1px solid #666;
 }
 
 li > ul > li > ul > li::before {
-    content: "·";
-    font-size: 1em;
-    top: 0;
-}
-
-ul > li::before {
-    transition: color 0.3s;
+    --dot: 0.18em;
+    background: #666;
+    border: none;
 }
 
 ul > li:hover::before {
-    color: #bbb;
+    background-color: #bbb;
+}
+
+li > ul > li:hover::before {
+    background-color: transparent;
+    border-color: #bbb;
 }
 
 ol > li::marker {

@@ -78,7 +78,7 @@ Every rule fades out at its ends, like the ornament's lines (long fades: solid o
 ## Ornament
 
 - Under the nav: two hairlines fading outward, a small outlined diamond and two dots. `#666`, 24rem (max 90%)
-- Static; brightens to `#bbb` on hover. The same `· ◇ ·` shape is reused for section breaks, the TOC marker, the back-to-top button and the `◆ ◇ ·` list bullets (see Diamond Motif)
+- Static; brightens to `#bbb` on hover. The same `· ◇ ·` shape is reused for section breaks, the TOC marker, the back-to-top button (see Diamond Motif); list bullets are round on purpose
 
 ## Page Title Block
 
@@ -93,7 +93,7 @@ Every rule fades out at its ends, like the ornament's lines (long fades: solid o
 
 ## Lists
 
-- Unordered bullets: `◆` (level 1), `◇` (level 2), `·` (level 3), `#666`, vertically centred on the x-height
+- Unordered bullets are round, drawn in CSS: filled dot (level 1), hollow ring (level 2), small dot (level 3), `#666`, centred on the first line's x-height. The diamond is reserved for position/section marks (ornament, section breaks, TOC, back-to-top)
 - Ordered: standard numbers, markers `#888`
 
 ## Blockquotes
