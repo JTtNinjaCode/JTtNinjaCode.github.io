@@ -16,7 +16,7 @@ $endif$
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${root}style.css?v=36">
+    <link rel="stylesheet" href="${root}style.css?v=37">
 $if(math)$
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -89,17 +89,37 @@ $endif$
     (function() {
         var progressBar = document.getElementById('progress-bar');
         var backToTop = document.getElementById('back-to-top');
+        function rem() {
+            return parseFloat(getComputedStyle(document.documentElement).fontSize);
+        }
+
+        // Copy text; fall back to a hidden textarea when the Clipboard API is
+        // missing or refuses (e.g. permissions, unfocused document)
+        function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(function() { copyViaTextarea(text); });
+            } else {
+                copyViaTextarea(text);
+            }
+        }
+        function copyViaTextarea(text) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
         window.addEventListener('scroll', function() {
             var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
             var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
             if (scrollHeight > 0) {
                 progressBar.style.width = (scrollTop / scrollHeight * 100) + '%';
             }
-            if (scrollTop > 300) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
-            }
+            backToTop.classList.toggle('visible', scrollTop > 12.5 * rem());
         });
 
         // Shared "· ◇ ·" motif: two squares that open into one diamond + two dots
@@ -139,34 +159,22 @@ $endif$
             }
         }
 
+        var COPY_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>';
         document.querySelectorAll('div.sourceCode').forEach(function(div) {
             var btn = document.createElement('button');
             btn.className = 'copy-btn';
-            btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>';
+            btn.innerHTML = COPY_ICON;
             div.insertBefore(btn, div.firstChild);
             btn.addEventListener('click', function() {
                 var code = div.querySelector('code');
-                if (code) {
-                    var text = code.textContent;
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text);
-                    } else {
-                        var ta = document.createElement('textarea');
-                        ta.value = text;
-                        ta.style.position = 'fixed';
-                        ta.style.opacity = '0';
-                        document.body.appendChild(ta);
-                        ta.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(ta);
-                    }
-                    btn.classList.add('copied');
-                    btn.innerHTML = '\u2713';
-                    setTimeout(function() {
-                        btn.classList.remove('copied');
-                        btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>';
-                    }, 1500);
-                }
+                if (!code) return;
+                copyText(code.textContent);
+                btn.classList.add('copied');
+                btn.innerHTML = '\u2713';
+                setTimeout(function() {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = COPY_ICON;
+                }, 1500);
             });
         });
 
@@ -177,42 +185,33 @@ $endif$
             var toc = document.createElement('div');
             toc.id = 'toc';
             var ul = document.createElement('ul');
-            // First entry is the page title: it is current before the first
-            // section, so some entry is always lit
-            var pageTitle = document.querySelector('header.title-block h1');
-            if (pageTitle) {
-                var tli = document.createElement('li');
-                tli.className = 'toc-title';
-                var ta = document.createElement('a');
-                ta.href = '#top';
-                ta.textContent = pageTitle.textContent;
-                var tclip = document.createElement('span');
-                tclip.className = 'toc-clip';
-                tclip.appendChild(ta);
-                tli.appendChild(tclip);
-                ul.appendChild(tli);
-            }
-            headings.forEach(function(h) {
+            // .toc-clip clips/scrolls long titles; the diamond and rule sit to its left
+            function addEntry(href, text, className) {
                 var li = document.createElement('li');
-                if (h.tagName === 'H3') li.classList.add('toc-h3');
+                if (className) li.className = className;
                 var a = document.createElement('a');
-                a.href = '#' + h.id;
-                a.textContent = h.textContent;
-                // .toc-clip clips/scrolls long titles; the diamond and rule sit to its left
+                a.href = href;
+                a.textContent = text;
                 var clip = document.createElement('span');
                 clip.className = 'toc-clip';
                 clip.appendChild(a);
                 li.appendChild(clip);
                 ul.appendChild(li);
+            }
+            // First entry is the page title: it is current before the first
+            // section, so some entry is always lit
+            var pageTitle = document.querySelector('header.title-block h1');
+            if (pageTitle) addEntry('#top', pageTitle.textContent);
+            headings.forEach(function(h) {
+                addEntry('#' + h.id, h.textContent, h.tagName === 'H3' ? 'toc-h3' : '');
             });
             toc.appendChild(ul);
             document.body.appendChild(toc);
 
             var tocLinks = toc.querySelectorAll('a');
-            // One rule for the whole TOC: it slides to the current entry, so the
-            // focus visibly moves without several rules lighting up at once.
-            // Text follows the scroll immediately; the diamond only surfaces
-            // once scrolling settles.
+            // One rule for the whole TOC slides to the current entry while
+            // scrolling; the entry's text and diamond light up only once
+            // scrolling settles (.settled).
             var tocTimer = null;
             var tocItems = toc.querySelectorAll('li');
             var indicator = document.createElement('span');
@@ -277,8 +276,7 @@ $endif$
             });
             function updateToc() {
                 // A section counts as current once its heading is within 5rem of the top
-                var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-                var scrollPos = window.scrollY + 5 * rem;
+                var scrollPos = window.scrollY + 5 * rem();
                 var current = pageTitle ? 'top' : '';
                 headings.forEach(function(h) {
                     if (h.offsetTop <= scrollPos) {
@@ -294,7 +292,6 @@ $endif$
                 tocLinks.forEach(function(link) {
                     var on = link.getAttribute('href') === '#' + current;
                     var li = link.closest('li');
-                    link.classList.toggle('active', on);
                     li.classList.toggle('active', on);
                     if (on) activeLi = li;
                 });
@@ -333,19 +330,7 @@ $endif$
             a.setAttribute('aria-label', 'Copy link to this section');
             a.addEventListener('click', function(e) {
                 e.preventDefault();
-                var url = window.location.origin + window.location.pathname + '#' + h.id;
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(url);
-                } else {
-                    var ta = document.createElement('textarea');
-                    ta.value = url;
-                    ta.style.position = 'fixed';
-                    ta.style.opacity = '0';
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                }
+                copyText(window.location.origin + window.location.pathname + '#' + h.id);
             });
             h.appendChild(a);
         });
@@ -370,7 +355,7 @@ $endif$
             });
         }
         checkTocOverflow();
-        document.fonts.ready.then(checkTocOverflow);
+        if (document.fonts) document.fonts.ready.then(checkTocOverflow);
         window.addEventListener('resize', checkTocOverflow);
 
         // Image lightbox
@@ -455,7 +440,6 @@ $endif$
             fetch('${root}blog.html').then(function(r) { return r.text(); }).then(function(html) {
                 var doc = new DOMParser().parseFromString(html, 'text/html');
                 var ul = document.createElement('ul');
-                ul.className = 'post-list';
                 [].slice.call(doc.querySelectorAll('main li'), 0, 3).forEach(function(li) {
                     var a = li.querySelector('a');
                     a.setAttribute('href', '${root}' + a.getAttribute('href'));
