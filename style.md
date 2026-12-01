@@ -11,7 +11,7 @@ One quiet, book-like system: dark page, serif type, hairline rules, a single coo
 | Bright (headings, hover, active) | `#e8e8e8` |
 | Muted text (dates, captions, meta) | `#777` – `#999` |
 | Quiet UI (TOC, footer, bullets, ornament) | `#666` |
-| Hairlines | `#222` – `#333` (rules), `#444` (blockquote, separators) |
+| Hairlines | `#2a2a2a` / `#444` / `#666`, always as fading strokes (see Hairlines) |
 | Accent (body links, progress bar) | `#a8b4c4` |
 | Code surface | `#1e1e1e` |
 
@@ -31,6 +31,15 @@ Taken from the `· ◇ ·` ornament (the ornament itself is static apart from br
 | Back to top | `.dbtn` | Hover / focus |
 
 `.dbtn` (used only by back-to-top) sizes come from `--dbtn-size`, `--dbtn-reach` (dot distance), `--dbtn-bg` and `--dbtn-optical` (0.86: the opened diamond is scaled down because a diamond of equal area looks larger than the square); `.motif` from `--m-size` and `--m-reach`. Without JS, `<hr>` falls back to a static `· ◇ ·`.
+
+## Hairlines
+
+Every rule fades out at its ends, like the ornament's lines, so it reads as a drawn stroke rather than a ruled border (`--fade-rule`, `--fade-rule-mid`, `--fade-rule-strong` in `:root`):
+
+- Nav underline: 1px, slightly wider than the word, `#999` fading both ends (50% on hover, full on the current page)
+- Blog-index row rules, table row rules (header rule stronger), footer and footnotes top rules: horizontal fades
+- Blockquote and TOC vertical rules: fade at top and bottom
+- Hover brightening is done by cross-fading a brighter copy of the line (gradients can't transition)
 
 ## Typography
 
@@ -99,7 +108,7 @@ Taken from the `· ◇ ·` ornament (the ornament itself is static apart from br
 ## Table of Contents
 
 - Fixed left sidebar (11.6rem wide, `left: 0.9rem`) at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
-- 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Diamond marker 0.48rem. The hovered entry and the current section turn `#e8e8e8`, a short vertical rule grows in at their left, and a small diamond surfaces to the left of the rule. Long items fade and marquee on hover (inside `.toc-clip`, so the markers stay put)
+- 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Diamond marker 0.36rem (1px outline); the vertical rule fades at both ends. The hovered entry and the current section turn `#e8e8e8`, a short vertical rule grows in at their left, and a small diamond surfaces to the left of the rule. Long items fade and marquee on hover (inside `.toc-clip`, so the markers stay put)
 
 ## Floating UI
 

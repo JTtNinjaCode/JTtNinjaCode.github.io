@@ -1,5 +1,15 @@
 /* === Reset & Base === */
 
+/*
+ * Hairlines fade out at both ends, like the ornament's rules, so lines
+ * feel drawn rather than ruled. fade(color) = transparent -> color -> transparent.
+ */
+:root {
+    --fade-rule: linear-gradient(90deg, transparent, #2a2a2a 18%, #2a2a2a 82%, transparent);
+    --fade-rule-mid: linear-gradient(90deg, transparent, #444 18%, #444 82%, transparent);
+    --fade-rule-strong: linear-gradient(90deg, transparent, #666 15%, #666 85%, transparent);
+}
+
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -110,8 +120,28 @@ nav a {
     color: #888;
     text-decoration: none;
     padding-bottom: 0.15rem;
-    border-bottom: 1px solid transparent;
-    transition: color 0.3s, border-color 0.3s;
+    transition: color 0.3s;
+}
+
+/* Underline drawn as a stroke that fades at both ends, a little wider than the word */
+nav a::after {
+    content: "";
+    position: absolute;
+    left: -0.35em;
+    right: -0.2em;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #999 30%, #999 70%, transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+nav a:hover::after {
+    opacity: 0.5;
+}
+
+nav a[aria-current="page"]::after {
+    opacity: 1;
 }
 
 nav a + a::before {
@@ -124,12 +154,10 @@ nav a + a::before {
 
 nav a:hover {
     color: #e8e8e8;
-    border-bottom-color: #555;
 }
 
 nav a[aria-current="page"] {
     color: #e8e8e8;
-    border-bottom-color: #888;
 }
 
 /* === Ornament === */
@@ -256,17 +284,40 @@ li > ul, li > ol {
 /* === Blockquotes === */
 
 blockquote {
+    position: relative;
     margin: 2rem 0;
     padding: 0.25rem 0 0.25rem 1.5rem;
-    border-left: 1px solid #444;
     color: #b4b4b4;
     font-style: italic;
-    transition: color 0.3s, border-color 0.3s;
+    transition: color 0.3s;
+}
+
+blockquote::before,
+blockquote::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    transition: opacity 0.3s;
+}
+
+blockquote::before {
+    background: linear-gradient(180deg, transparent, #555 20%, #555 80%, transparent);
+}
+
+blockquote::after {
+    background: linear-gradient(180deg, transparent, #a8b4c4 20%, #a8b4c4 80%, transparent);
+    opacity: 0;
+}
+
+blockquote:hover::after {
+    opacity: 1;
 }
 
 blockquote:hover {
     color: #e8e8e8;
-    border-left-color: #a8b4c4;
 }
 
 blockquote p {
@@ -414,7 +465,7 @@ hr:hover::after {
 .footnotes {
     margin-top: 3rem;
     padding-top: 1.25rem;
-    border-top: 1px solid #333;
+    background: var(--fade-rule-mid) top / 100% 1px no-repeat;
     font-size: 0.9rem;
     color: #999;
 }
@@ -441,7 +492,7 @@ a.footnote-back {
 footer {
     margin-top: 4rem;
     padding: 1.5rem 0 1rem;
-    border-top: 1px solid #2a2a2a;
+    background: var(--fade-rule-mid) top / 100% 1px no-repeat;
     font-size: 1rem;
     color: #666;
     text-align: center;
@@ -465,7 +516,14 @@ table {
 th, td {
     text-align: left;
     padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid #2a2a2a;
+}
+
+tr {
+    background: var(--fade-rule) bottom / 100% 1px no-repeat;
+}
+
+thead tr {
+    background-image: var(--fade-rule-strong);
 }
 
 th {
@@ -474,16 +532,20 @@ th {
     font-weight: normal;
     font-variant: all-small-caps;
     letter-spacing: 0.08em;
-    border-bottom-color: #666;
 }
 
 td {
-    transition: color 0.3s, background 0.3s;
+    transition: color 0.3s;
 }
 
 tbody tr:hover td {
     color: #e8e8e8;
-    background: #181818;
+}
+
+tbody tr:hover {
+    background:
+        var(--fade-rule-mid) bottom / 100% 1px no-repeat,
+        linear-gradient(90deg, transparent, #181818 15%, #181818 85%, transparent);
 }
 
 /* === Figures === */
@@ -782,10 +844,10 @@ h3:hover .heading-anchor,
 #toc li::before {
     content: "";
     position: absolute;
-    left: 0.12rem;
+    left: 0.2rem;
     top: 50%;
-    width: 0.48rem;
-    height: 0.48rem;
+    width: 0.36rem;
+    height: 0.36rem;
     border: 1px solid #e8e8e8;
     opacity: 0;
     transform: translateY(-50%) rotate(45deg) scale(0.3);
@@ -796,11 +858,11 @@ h3:hover .heading-anchor,
 #toc li::after {
     content: "";
     position: absolute;
-    left: 0.98rem;
+    left: 0.92rem;
     top: 50%;
     width: 1px;
-    height: 1.1em;
-    background: #e8e8e8;
+    height: 1.3em;
+    background: linear-gradient(180deg, transparent, #e8e8e8 30%, #e8e8e8 70%, transparent);
     transform: translateY(-50%) scaleY(0);
     transition: transform 0.3s var(--motif-ease);
 }
@@ -860,22 +922,33 @@ h3:hover .heading-anchor,
     gap: 1rem;
     margin: 0;
     padding: 0.55rem 0;
-    border-bottom: 1px solid #222;
-    transition: border-color 0.3s;
 }
 
-.blog-index main li:hover {
-    border-bottom-color: #555;
-}
-
-.blog-index main li::before {
-    content: none;
+/* Row rule: dim fading line, with a brighter copy that fades in on hover */
+.blog-index main li::before,
+.blog-index main li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    height: 1px;
+    font-size: inherit;
+    transition: opacity 0.3s;
 }
 
 .blog-index main li::after {
-    content: "";
-    flex: 1;
-    order: 1;
+    background: var(--fade-rule);
+}
+
+.blog-index main li::before {
+    background: linear-gradient(90deg, transparent, #555 18%, #555 82%, transparent);
+    opacity: 0;
+}
+
+.blog-index main li:hover::before {
+    opacity: 1;
 }
 
 .blog-index main li a {
@@ -893,7 +966,7 @@ h3:hover .heading-anchor,
 }
 
 .blog-index .post-date {
-    order: 2;
+    margin-left: auto;
     color: #777;
     font-size: 1.05rem;
     font-variant: all-small-caps;
