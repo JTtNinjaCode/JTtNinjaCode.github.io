@@ -16,7 +16,7 @@ $endif$
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${root}style.css?v=33">
+    <link rel="stylesheet" href="${root}style.css?v=35">
 $if(math)$
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -219,12 +219,62 @@ $endif$
             indicator.className = 'toc-indicator';
             indicator.setAttribute('aria-hidden', 'true');
             ul.appendChild(indicator);
-            function moveIndicator(li) {
-                if (!li) { indicator.classList.remove('visible'); return; }
-                var y = li.offsetTop + li.offsetHeight / 2 - indicator.offsetHeight / 2;
-                indicator.style.transform = 'translateY(' + y + 'px)';
-                indicator.classList.add('visible');
+            // The rule is driven by a critically damped spring, so when the
+            // target changes mid-move it bends smoothly instead of restarting
+            // an eased transition (which looked jerky with uneven sections).
+            var indY = null, indV = 0, indTarget = 0, indRaf = 0, indLast = 0;
+            var lockedLi = null;  // set while scrolling to a clicked entry
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function centerOf(li) {
+                return li.offsetTop + li.offsetHeight / 2 - indicator.offsetHeight / 2;
             }
+            function stepIndicator(now) {
+                var dt = Math.min(0.05, (now - indLast) / 1000);
+                indLast = now;
+                var k = 150, c = 2 * Math.sqrt(k);
+                indV += (k * (indTarget - indY) - c * indV) * dt;
+                indY += indV * dt;
+                if (Math.abs(indTarget - indY) < 0.2 && Math.abs(indV) < 0.2) {
+                    indY = indTarget; indV = 0; indRaf = 0;
+                } else {
+                    indRaf = requestAnimationFrame(stepIndicator);
+                }
+                indicator.style.transform = 'translateY(' + indY + 'px)';
+            }
+            function moveIndicator(li) {
+                li = lockedLi || li;
+                if (!li) { indicator.classList.remove('visible'); return; }
+                indTarget = centerOf(li);
+                indicator.classList.add('visible');
+                if (indY === null || reduceMotion) {
+                    indY = indTarget; indV = 0;
+                    indicator.style.transform = 'translateY(' + indY + 'px)';
+                    return;
+                }
+                if (!indRaf) {
+                    indLast = performance.now();
+                    indRaf = requestAnimationFrame(stepIndicator);
+                }
+            }
+            // Clicking an entry sends the rule straight there and holds it
+            // until the page arrives, instead of chasing every section passed.
+            var lockTimer = 0;
+            function releaseLock() {
+                lockedLi = null;
+                clearTimeout(lockTimer);
+                updateToc();
+            }
+            tocLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    lockedLi = link.closest('li');
+                    clearTimeout(lockTimer);
+                    lockTimer = setTimeout(releaseLock, 3000);
+                    moveIndicator(lockedLi);
+                });
+            });
+            ['wheel', 'touchstart', 'keydown'].forEach(function(type) {
+                window.addEventListener(type, function() { if (lockedLi) releaseLock(); }, { passive: true });
+            });
             function updateToc() {
                 var scrollPos = window.scrollY + 120;
                 var current = pageTitle ? 'top' : '';
@@ -249,6 +299,11 @@ $endif$
                 moveIndicator(activeLi);
             }
             function settleToc() {
+                if (lockedLi && lockedLi.classList.contains('active')) {
+                    lockedLi = null;
+                    clearTimeout(lockTimer);
+                }
+                moveIndicator(toc.querySelector('li.active'));
                 tocItems.forEach(function(li) {
                     li.classList.toggle('settled', li.classList.contains('active'));
                 });

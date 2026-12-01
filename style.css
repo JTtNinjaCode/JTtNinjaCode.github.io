@@ -24,6 +24,9 @@ html {
     /* Dark native UI: scrollbars, form controls */
     color-scheme: dark;
     scrollbar-color: #3a3a3a #121212;
+    /* Reserve the scrollbar's width on both sides: the column stays centred
+       in the window and doesn't shift between short and long pages */
+    scrollbar-gutter: stable both-edges;
 }
 
 ::selection {
@@ -517,7 +520,7 @@ a.footnote-back {
 /* === Footer === */
 
 footer {
-    margin-top: 4rem;
+    margin-top: 2.5rem;
     padding: 1.5rem 0 1rem;
     background: var(--fade-rule-mid) top / 100% 1px no-repeat;
     font-size: 1rem;
@@ -917,7 +920,9 @@ h3:hover .heading-anchor,
     height: 1.3em;
     background: linear-gradient(180deg, transparent, #e8e8e8 30%, #e8e8e8 70%, transparent);
     opacity: 0;
-    transition: transform 0.45s var(--motif-ease), opacity 0.3s;
+    /* position is animated by JS (spring), only opacity transitions here */
+    transition: opacity 0.3s;
+    will-change: transform;
     pointer-events: none;
 }
 
