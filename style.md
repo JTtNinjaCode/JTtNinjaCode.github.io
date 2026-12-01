@@ -19,7 +19,21 @@ Nothing uses pure `#fff` at rest; it appears only as a hover peak (blog-index ti
 
 ## Interaction
 
-Everything decorative or secondary is muted at rest and brightens on hover (0.3–0.4s): nav links, ornament, `<hr>` diamond, list bullets, blockquotes (text → `#e8e8e8`, rule → accent, cite brightens), figure captions, table rows (with `#181818` row tint), blog-index rows (title, date and rule together), title-block subtitle/date, footer, TOC, heading anchors, copy and back-to-top buttons.
+Everything decorative or secondary is muted at rest and brightens on hover (0.3–0.4s): nav links, ornament, list bullets, blockquotes (text → `#e8e8e8`, rule → accent, cite brightens), figure captions, table rows (with `#181818` row tint), blog-index rows (title, date and rule together), title-block subtitle/date, footer, TOC, heading anchors.
+
+## Diamond Motif (signature motion)
+
+Taken from the `· ◇ ·` ornament: **two stacked square outlines turn +45° and −45° at the same time**, so a square opens symmetrically into one diamond of the same size, while **two dots slide out left and right**. Easing `--motif-ease: cubic-bezier(0.65, 0, 0.35, 1)`, ~0.6s. All of it is disabled under `prefers-reduced-motion`.
+
+| Where | Component | Trigger |
+|-------|-----------|---------|
+| Ornament under the nav (SVG) | `.orn-sq-a/b`, `.orn-dot-l/r`, `.orn-line-l/r` | Draws in on page load (square → diamond, dots out, hairlines extend); on hover the halves turn another ±90° and the dots ease outward |
+| Nav current-page mark | `.motif` appended to each `nav a` by JS | Opens shortly after load under the active link; other links show and open it on hover |
+| Section breaks | `<hr>` → `.section-break .motif` (JS) | Opens when scrolled into view (IntersectionObserver), once |
+| Back to top | `.dbtn` | Hover / focus |
+| Code copy button | `.dbtn` (`.copy-btn`) | Hover / focus; icon becomes ✓ for 1.5s after copying |
+
+`.dbtn` sizes come from `--dbtn-size`, `--dbtn-reach` (dot distance) and `--dbtn-bg`; `.motif` from `--m-size` and `--m-reach`. Without JS, `<hr>` falls back to a static `· ◇ ·`.
 
 ## Typography
 
@@ -34,13 +48,13 @@ Everything decorative or secondary is muted at rest and brightens on hover (0.3�
 ## Navigation
 
 - Centered row of all-small-caps text links (1.25rem = 30px), `#888`, separated by `·` in `#555`
-- Hover → `#e8e8e8`; current section → `#e8e8e8` + 1px `#666` underline (JS sets `aria-current`; blog posts count as "blog")
+- Hover → `#e8e8e8` plus a small opening `·◇·` mark below; current section → `#e8e8e8` with the mark open (JS sets `aria-current`; blog posts count as "blog")
 - Same on mobile, no hamburger
 
 ## Ornament
 
 - Under the nav: two hairlines fading outward, a small outlined diamond and two dots. `#666`, 15rem (max 70%)
-- The same `· ◇ ·` motif is reused for `<hr>` section breaks and the `◆ ◇ ·` list bullets
+- The same `· ◇ ·` motif is reused for section breaks, the nav mark, both floating/inline buttons, and the `◆ ◇ ·` list bullets (see Diamond Motif)
 
 ## Page Title Block
 
@@ -66,7 +80,7 @@ Everything decorative or secondary is muted at rest and brightens on hover (0.3�
 ## Code
 
 - `#1e1e1e` surface, `breezedark` highlighting
-- Copy button (on hover): 2rem square, `1px #333` border, `#888` icon; hover → `#e8e8e8` icon, `#888` border. Checkmark for 1.5s after copying
+- Copy button: `.dbtn` (1.45rem) shown when the block is hovered; opens into the diamond motif on its own hover. Shows ✓ for 1.5s after copying
 
 ## Tables
 
@@ -93,7 +107,7 @@ Everything decorative or secondary is muted at rest and brightens on hover (0.3�
 ## Floating UI
 
 - **Progress bar**: 2px accent `#a8b4c4` at 60% opacity
-- **Back to top**: 2.1rem square outline (`#444`) with an upright `#888` arrow; appears after 300px. On hover two stacked squares turn +45° and −45° at once, opening symmetrically into one diamond (scaled 0.82) while two dots slide out left and right, forming the `· ◇ ·` ornament; everything brightens to `#bbb`/`#e8e8e8`. 0.6s ease-in-out; no motion with `prefers-reduced-motion`
+- **Back to top**: `.dbtn`, 1.72rem square outline (`#444`) with an upright `#888` arrow; appears after 300px. Opens into the diamond motif on hover
 
 ## Blog Index
 

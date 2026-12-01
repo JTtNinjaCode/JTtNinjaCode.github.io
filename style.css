@@ -110,8 +110,25 @@ nav a {
     color: #888;
     text-decoration: none;
     padding-bottom: 0.15rem;
-    border-bottom: 1px solid transparent;
-    transition: color 0.3s, border-color 0.3s;
+    transition: color 0.3s;
+}
+
+/* Small "· ◇ ·" under the current link; other links show it on hover */
+nav a .motif {
+    --m-size: 0.3rem;
+    --m-reach: 0.55rem;
+    position: absolute;
+    left: 50%;
+    bottom: -0.35rem;
+    margin-left: calc(var(--m-size) / -2);
+    color: #888;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+nav a:hover .motif,
+nav a[aria-current="page"] .motif {
+    opacity: 1;
 }
 
 nav a + a::before {
@@ -128,7 +145,6 @@ nav a:hover {
 
 nav a[aria-current="page"] {
     color: #e8e8e8;
-    border-bottom-color: #666;
 }
 
 /* === Ornament === */
@@ -149,7 +165,39 @@ nav a[aria-current="page"] {
     width: 15rem;
     max-width: 70%;
     height: auto;
+    overflow: visible;
 }
+
+.ornament svg * {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Page load: the square opens into the diamond, dots slide out, lines extend */
+.orn-sq-a { animation: orn-sq-a 0.8s var(--motif-ease) 0.1s backwards; }
+.orn-sq-b { animation: orn-sq-b 0.8s var(--motif-ease) 0.1s backwards; }
+.orn-dot-l { animation: orn-dot-l 0.7s var(--motif-ease) 0.35s backwards; }
+.orn-dot-r { animation: orn-dot-r 0.7s var(--motif-ease) 0.35s backwards; }
+.orn-line-l { transform-origin: right center; animation: orn-line 1s var(--motif-ease) 0.55s backwards; }
+.orn-line-r { transform-origin: left center; animation: orn-line 1s var(--motif-ease) 0.55s backwards; }
+
+@keyframes orn-sq-a { from { transform: rotate(45deg); } }
+@keyframes orn-sq-b { from { transform: rotate(-45deg); } }
+@keyframes orn-dot-l { from { transform: translateX(11px); opacity: 0; } }
+@keyframes orn-dot-r { from { transform: translateX(-11px); opacity: 0; } }
+@keyframes orn-line { from { transform: scaleX(0); } }
+
+/* Hover: the two halves turn a further quarter in opposite directions */
+.orn-sq,
+.orn-dot-l,
+.orn-dot-r {
+    transition: transform 0.8s var(--motif-ease);
+}
+
+.ornament:hover .orn-sq-a { transform: rotate(90deg); }
+.ornament:hover .orn-sq-b { transform: rotate(-90deg); }
+.ornament:hover .orn-dot-l { transform: translateX(-3px); }
+.ornament:hover .orn-dot-r { transform: translateX(3px); }
 
 /* === Article Header === */
 
@@ -326,30 +374,26 @@ div.sourceCode {
 }
 
 .copy-btn {
+    --dbtn-size: 1.45rem;
+    --dbtn-reach: 1.35rem;
+    --dbtn-bg: #1e1e1e;
     position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    width: 2rem;
-    height: 2rem;
-    background: #1e1e1e;
-    border: 1px solid #333;
-    color: #888;
-    font-size: 0.85rem;
+    top: 0.7rem;
+    right: 1.5rem;
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 0.8rem;
     cursor: pointer;
     opacity: 0;
-    transition: opacity 0.2s, color 0.3s, border-color 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    transition: opacity 0.2s;
 }
 
-.copy-btn:hover {
-    color: #e8e8e8;
-    border-color: #888;
-}
-
-.copy-btn.copied {
-    font-size: 1.1rem;
+.copy-btn svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    display: block;
 }
 
 div.sourceCode:hover .copy-btn {
@@ -382,6 +426,30 @@ hr::after {
 
 hr:hover::after {
     color: #bbb;
+}
+
+/* JS replaces <hr> with this; it opens when scrolled into view */
+.section-break {
+    margin: 2.75rem 0;
+    text-align: center;
+    line-height: 0;
+}
+
+.section-break .motif {
+    --m-size: 0.5rem;
+    --m-reach: 0.95rem;
+    color: #666;
+    transition: color 0.4s;
+}
+
+.section-break:hover .motif {
+    color: #bbb;
+}
+
+.section-break .motif .m-dot {
+    width: 3px;
+    height: 3px;
+    margin: -1.5px 0 0 -1.5px;
 }
 
 /* === Footnotes === */
@@ -532,26 +600,171 @@ h3:hover .heading-anchor,
     z-index: 1000;
 }
 
-/* === Back to Top (floating) === */
+/* === Diamond Motif === */
 
 /*
- * Two stacked square outlines. On hover one turns +45deg and the other
- * -45deg, so the square opens symmetrically into a single diamond, while
- * two dots slide out left and right: the "· ◇ ·" ornament under the nav.
+ * The site's signature motion, taken from the "· ◇ ·" ornament: two
+ * stacked square outlines turn +45deg and -45deg at the same time, so a
+ * square opens symmetrically into one diamond of the same size, while two
+ * dots slide out left and right.
+ *
+ *   .dbtn   button-sized (back to top, copy). Opens on hover/focus.
+ *   .motif  text-sized mark (nav, section breaks). Opens with .is-open
+ *           or on hover of its nav link.
  */
-#back-to-top {
-    --btt-ease: cubic-bezier(0.65, 0, 0.35, 1);
-    position: fixed;
-    bottom: 1.75rem;
-    right: 2.25rem;
-    width: 1.72rem;
-    height: 1.72rem;
+
+:root {
+    --motif-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:where(.dbtn) {
+    --dbtn-size: 1.72rem;
+    --dbtn-reach: 1.6rem;
+    --dbtn-bg: #121212;
+}
+
+.dbtn {
+    width: var(--dbtn-size);
+    height: var(--dbtn-size);
     display: flex;
     align-items: center;
     justify-content: center;
     color: #888;
-    font-size: 0.85rem;
     text-decoration: none;
+}
+
+.dbtn::before,
+.dbtn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #444;
+    transition: transform 0.6s var(--motif-ease), border-color 0.4s;
+}
+
+.dbtn::before {
+    background: var(--dbtn-bg);
+}
+
+.dbtn:hover::before,
+.dbtn:focus-visible::before {
+    transform: rotate(45deg);
+    border-color: #bbb;
+}
+
+.dbtn:hover::after,
+.dbtn:focus-visible::after {
+    transform: rotate(-45deg);
+    border-color: #bbb;
+}
+
+.dbtn-icon {
+    position: relative;
+    z-index: 1;
+    line-height: 1;
+    transition: color 0.4s;
+}
+
+.dbtn:hover .dbtn-icon,
+.dbtn:focus-visible .dbtn-icon {
+    color: #e8e8e8;
+}
+
+.dbtn-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.2rem;
+    height: 0.2rem;
+    margin: -0.1rem 0 0 -0.1rem;
+    border-radius: 50%;
+    background: #bbb;
+    opacity: 0;
+    transition: transform 0.6s var(--motif-ease), opacity 0.3s;
+}
+
+.dbtn:hover .dbtn-dot,
+.dbtn:focus-visible .dbtn-dot {
+    opacity: 1;
+    transition: transform 0.6s var(--motif-ease) 0.05s, opacity 0.25s 0.25s;
+}
+
+.dbtn:hover .dbtn-dot-l,
+.dbtn:focus-visible .dbtn-dot-l {
+    transform: translateX(calc(var(--dbtn-reach) * -1));
+}
+
+.dbtn:hover .dbtn-dot-r,
+.dbtn:focus-visible .dbtn-dot-r {
+    transform: translateX(var(--dbtn-reach));
+}
+
+.motif {
+    --m-size: 0.4rem;
+    --m-reach: 0.75rem;
+    position: relative;
+    display: inline-block;
+    width: var(--m-size);
+    height: var(--m-size);
+    vertical-align: middle;
+}
+
+.motif i {
+    position: absolute;
+    display: block;
+}
+
+.motif .m-sq {
+    inset: 0;
+    border: 1px solid currentColor;
+    transition: transform 0.6s var(--motif-ease);
+}
+
+.motif .m-dot {
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 2px;
+    margin: -1px 0 0 -1px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0;
+    transition: transform 0.6s var(--motif-ease), opacity 0.3s;
+}
+
+.motif.is-open .m-sq-a,
+nav a:hover .motif .m-sq-a {
+    transform: rotate(45deg);
+}
+
+.motif.is-open .m-sq-b,
+nav a:hover .motif .m-sq-b {
+    transform: rotate(-45deg);
+}
+
+.motif.is-open .m-dot,
+nav a:hover .motif .m-dot {
+    opacity: 1;
+    transition: transform 0.6s var(--motif-ease) 0.05s, opacity 0.25s 0.2s;
+}
+
+.motif.is-open .m-dot-l,
+nav a:hover .motif .m-dot-l {
+    transform: translateX(calc(var(--m-reach) * -1));
+}
+
+.motif.is-open .m-dot-r,
+nav a:hover .motif .m-dot-r {
+    transform: translateX(var(--m-reach));
+}
+
+/* === Back to Top (floating) === */
+
+#back-to-top {
+    position: fixed;
+    bottom: 1.75rem;
+    right: 2.25rem;
+    font-size: 0.85rem;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s;
@@ -562,77 +775,14 @@ h3:hover .heading-anchor,
     pointer-events: auto;
 }
 
-#back-to-top::before,
-#back-to-top::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid #444;
-    transition: transform 0.6s var(--btt-ease), border-color 0.4s;
-}
-
-#back-to-top::before {
-    background: #121212;
-}
-
-#back-to-top:hover::before,
-#back-to-top:focus-visible::before {
-    transform: rotate(45deg);
-    border-color: #bbb;
-}
-
-#back-to-top:hover::after,
-#back-to-top:focus-visible::after {
-    transform: rotate(-45deg);
-    border-color: #bbb;
-}
-
-.btt-arrow {
-    position: relative;
-    z-index: 1;
-    line-height: 1;
-    transition: color 0.4s;
-}
-
-#back-to-top:hover .btt-arrow,
-#back-to-top:focus-visible .btt-arrow {
-    color: #e8e8e8;
-}
-
-.btt-dot {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0.2rem;
-    height: 0.2rem;
-    margin: -0.1rem 0 0 -0.1rem;
-    border-radius: 50%;
-    background: #bbb;
-    opacity: 0;
-    transition: transform 0.6s var(--btt-ease), opacity 0.3s;
-}
-
-#back-to-top:hover .btt-dot,
-#back-to-top:focus-visible .btt-dot {
-    opacity: 1;
-    transition: transform 0.6s var(--btt-ease) 0.05s, opacity 0.25s 0.25s;
-}
-
-#back-to-top:hover .btt-dot-l,
-#back-to-top:focus-visible .btt-dot-l {
-    transform: translateX(-1.6rem);
-}
-
-#back-to-top:hover .btt-dot-r,
-#back-to-top:focus-visible .btt-dot-r {
-    transform: translateX(1.6rem);
-}
-
 @media (prefers-reduced-motion: reduce) {
-    #back-to-top::before,
-    #back-to-top::after,
-    .btt-dot {
-        transition: none;
+    .dbtn::before,
+    .dbtn::after,
+    .dbtn-dot,
+    .motif i,
+    .ornament svg * {
+        transition: none !important;
+        animation: none !important;
     }
 }
 

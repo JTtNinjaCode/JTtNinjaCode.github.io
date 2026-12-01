@@ -58,11 +58,12 @@ $endfor$
                     <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
                 </linearGradient>
             </defs>
-            <rect x="0" y="5.6" width="104" height="0.8" fill="url(#orn-l)"/>
-            <rect x="136" y="5.6" width="104" height="0.8" fill="url(#orn-r)"/>
-            <circle cx="109" cy="6" r="1" fill="currentColor"/>
-            <circle cx="131" cy="6" r="1" fill="currentColor"/>
-            <path d="M120 1.5 L124.5 6 L120 10.5 L115.5 6Z" fill="none" stroke="currentColor" stroke-width="0.8"/>
+            <rect class="orn-line-l" x="0" y="5.6" width="104" height="0.8" fill="url(#orn-l)"/>
+            <rect class="orn-line-r" x="136" y="5.6" width="104" height="0.8" fill="url(#orn-r)"/>
+            <circle class="orn-dot-l" cx="109" cy="6" r="1" fill="currentColor"/>
+            <circle class="orn-dot-r" cx="131" cy="6" r="1" fill="currentColor"/>
+            <path class="orn-sq orn-sq-a" d="M120 1.5 L124.5 6 L120 10.5 L115.5 6Z" fill="none" stroke="currentColor" stroke-width="0.8"/>
+            <path class="orn-sq orn-sq-b" d="M120 1.5 L124.5 6 L120 10.5 L115.5 6Z" fill="none" stroke="currentColor" stroke-width="0.8"/>
         </svg>
     </div>
 $if(title)$
@@ -84,7 +85,7 @@ $if(author)$
         $for(author)$$author$$sep$, $endfor$
     </footer>
 $endif$
-    <a href="#top" id="back-to-top" aria-label="Back to top"><span class="btt-dot btt-dot-l"></span><span class="btt-dot btt-dot-r"></span><span class="btt-arrow">&#x2191;</span></a>
+    <a href="#top" id="back-to-top" class="dbtn" aria-label="Back to top"><span class="dbtn-dot dbtn-dot-l"></span><span class="dbtn-dot dbtn-dot-r"></span><span class="dbtn-icon">&#x2191;</span></a>
     <script>
     (function() {
         var progressBar = document.getElementById('progress-bar');
@@ -102,10 +103,50 @@ $endif$
             }
         });
 
+        // Shared "· ◇ ·" motif: two squares that open into one diamond + two dots
+        function makeMotif() {
+            var m = document.createElement('span');
+            m.className = 'motif';
+            m.setAttribute('aria-hidden', 'true');
+            m.innerHTML = '<i class="m-sq m-sq-a"></i><i class="m-sq m-sq-b"></i><i class="m-dot m-dot-l"></i><i class="m-dot m-dot-r"></i>';
+            return m;
+        }
+
+        // Section breaks: <hr> becomes a motif that opens when scrolled into view
+        var breaks = [];
+        document.querySelectorAll('main hr').forEach(function(hr) {
+            if (hr.closest('.footnotes')) return;
+            var sb = document.createElement('div');
+            sb.className = 'section-break';
+            sb.setAttribute('role', 'separator');
+            var m = makeMotif();
+            sb.appendChild(m);
+            hr.replaceWith(sb);
+            breaks.push(m);
+        });
+        if (breaks.length) {
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(e) {
+                        if (e.isIntersecting) {
+                            e.target.classList.add('is-open');
+                            io.unobserve(e.target);
+                        }
+                    });
+                }, { rootMargin: '0px 0px -20% 0px' });
+                breaks.forEach(function(m) { io.observe(m); });
+            } else {
+                breaks.forEach(function(m) { m.classList.add('is-open'); });
+            }
+        }
+
+        var COPY_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>';
         document.querySelectorAll('div.sourceCode').forEach(function(div) {
             var btn = document.createElement('button');
-            btn.className = 'copy-btn';
-            btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>';
+            btn.className = 'copy-btn dbtn';
+            btn.setAttribute('aria-label', 'Copy code');
+            btn.innerHTML = '<span class="dbtn-dot dbtn-dot-l"></span><span class="dbtn-dot dbtn-dot-r"></span><span class="dbtn-icon">' + COPY_ICON + '</span>';
+            var icon = btn.querySelector('.dbtn-icon');
             div.insertBefore(btn, div.firstChild);
             btn.addEventListener('click', function() {
                 var code = div.querySelector('code');
@@ -123,11 +164,9 @@ $endif$
                         document.execCommand('copy');
                         document.body.removeChild(ta);
                     }
-                    btn.classList.add('copied');
-                    btn.innerHTML = '\u2713';
+                    icon.textContent = '\u2713';
                     setTimeout(function() {
-                        btn.classList.remove('copied');
-                        btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>';
+                        icon.innerHTML = COPY_ICON;
                     }, 1500);
                 }
             });
@@ -303,6 +342,11 @@ $endif$
             if (path === target || path.indexOf(section) !== -1) {
                 a.setAttribute('aria-current', 'page');
             }
+            var m = makeMotif();
+            if (a.getAttribute('aria-current') === 'page') {
+                setTimeout(function() { m.classList.add('is-open'); }, 450);
+            }
+            a.appendChild(m);
         });
     })();
     </script>
