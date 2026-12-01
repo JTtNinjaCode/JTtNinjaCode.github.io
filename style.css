@@ -185,39 +185,7 @@ nav a[aria-current="page"] {
     width: 15rem;
     max-width: 70%;
     height: auto;
-    overflow: visible;
 }
-
-.ornament svg * {
-    transform-box: fill-box;
-    transform-origin: center;
-}
-
-/* Page load: the square opens into the diamond, dots slide out, lines extend */
-.orn-sq-a { animation: orn-sq-a 0.8s var(--motif-ease) 0.1s backwards; }
-.orn-sq-b { animation: orn-sq-b 0.8s var(--motif-ease) 0.1s backwards; }
-.orn-dot-l { animation: orn-dot-l 0.7s var(--motif-ease) 0.35s backwards; }
-.orn-dot-r { animation: orn-dot-r 0.7s var(--motif-ease) 0.35s backwards; }
-.orn-line-l { transform-origin: right center; animation: orn-line 1s var(--motif-ease) 0.55s backwards; }
-.orn-line-r { transform-origin: left center; animation: orn-line 1s var(--motif-ease) 0.55s backwards; }
-
-@keyframes orn-sq-a { from { transform: rotate(45deg); } }
-@keyframes orn-sq-b { from { transform: rotate(-45deg); } }
-@keyframes orn-dot-l { from { transform: translateX(11px); opacity: 0; } }
-@keyframes orn-dot-r { from { transform: translateX(-11px); opacity: 0; } }
-@keyframes orn-line { from { transform: scaleX(0); } }
-
-/* Hover: the two halves turn a further quarter in opposite directions */
-.orn-sq,
-.orn-dot-l,
-.orn-dot-r {
-    transition: transform 0.8s var(--motif-ease);
-}
-
-.ornament:hover .orn-sq-a { transform: rotate(90deg); }
-.ornament:hover .orn-sq-b { transform: rotate(-90deg); }
-.ornament:hover .orn-dot-l { transform: translateX(-3px); }
-.ornament:hover .orn-dot-r { transform: translateX(3px); }
 
 /* === Article Header === */
 
@@ -394,26 +362,30 @@ div.sourceCode {
 }
 
 .copy-btn {
-    --dbtn-size: 1.45rem;
-    --dbtn-reach: 1.2rem;
-    --dbtn-bg: #1e1e1e;
     position: absolute;
-    top: 0.7rem;
-    right: 1.5rem;
-    padding: 0;
-    background: none;
-    border: none;
-    font: inherit;
-    font-size: 0.8rem;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    color: #888;
+    font-size: 0.85rem;
     cursor: pointer;
     opacity: 0;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s, color 0.3s, border-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.copy-btn svg {
-    width: 0.75rem;
-    height: 0.75rem;
-    display: block;
+.copy-btn:hover {
+    color: #e8e8e8;
+    border-color: #888;
+}
+
+.copy-btn.copied {
+    font-size: 1.1rem;
 }
 
 div.sourceCode:hover .copy-btn {
@@ -797,8 +769,7 @@ h3:hover .heading-anchor,
     .dbtn::before,
     .dbtn::after,
     .dbtn-dot,
-    .motif i,
-    .ornament svg * {
+    .motif i {
         transition: none !important;
         animation: none !important;
     }

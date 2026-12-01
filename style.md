@@ -23,17 +23,15 @@ Everything decorative or secondary is muted at rest and brightens on hover (0.3�
 
 ## Diamond Motif (signature motion)
 
-Taken from the `· ◇ ·` ornament: **two stacked square outlines turn +45° and −45° at the same time**, so a square opens symmetrically into one diamond of the same size, while **two dots slide out left and right**. Easing `--motif-ease: cubic-bezier(0.65, 0, 0.35, 1)`, ~0.6s. All of it is disabled under `prefers-reduced-motion`.
+Taken from the `· ◇ ·` ornament (the ornament itself is static apart from brightening on hover): **two stacked square outlines turn +45° and −45° at the same time**, so a square opens symmetrically into one diamond of the same size, while **two dots slide out left and right**. Easing `--motif-ease: cubic-bezier(0.65, 0, 0.35, 1)`, ~0.6s. All of it is disabled under `prefers-reduced-motion`.
 
 | Where | Component | Trigger |
 |-------|-----------|---------|
-| Ornament under the nav (SVG) | `.orn-sq-a/b`, `.orn-dot-l/r`, `.orn-line-l/r` | Draws in on page load (square → diamond, dots out, hairlines extend); on hover the halves turn another ±90° and the dots ease outward |
 | Nav current-page mark | `.motif` appended to each `nav a` by JS | **Static** `·◇·` (no morph): shown under the active link, fades in under other links on hover |
 | Section breaks | `<hr>` → `.section-break .motif` (JS) | Opens when scrolled into view (IntersectionObserver), once |
 | Back to top | `.dbtn` | Hover / focus |
-| Code copy button | `.dbtn` (`.copy-btn`) | Hover / focus; icon becomes ✓ for 1.5s after copying |
 
-`.dbtn` sizes come from `--dbtn-size`, `--dbtn-reach` (dot distance), `--dbtn-bg` and `--dbtn-optical` (0.86: the opened diamond is scaled down because a diamond of equal area looks larger than the square); `.motif` from `--m-size` and `--m-reach`. Without JS, `<hr>` falls back to a static `· ◇ ·`.
+`.dbtn` (used only by back-to-top) sizes come from `--dbtn-size`, `--dbtn-reach` (dot distance), `--dbtn-bg` and `--dbtn-optical` (0.86: the opened diamond is scaled down because a diamond of equal area looks larger than the square); `.motif` from `--m-size` and `--m-reach`. Without JS, `<hr>` falls back to a static `· ◇ ·`.
 
 ## Typography
 
@@ -54,7 +52,7 @@ Taken from the `· ◇ ·` ornament: **two stacked square outlines turn +45° an
 ## Ornament
 
 - Under the nav: two hairlines fading outward, a small outlined diamond and two dots. `#666`, 15rem (max 70%)
-- The same `· ◇ ·` motif is reused for section breaks, the nav mark, both floating/inline buttons, and the `◆ ◇ ·` list bullets (see Diamond Motif)
+- Static; brightens to `#bbb` on hover. The same `· ◇ ·` shape is reused for section breaks, the nav mark, the back-to-top button and the `◆ ◇ ·` list bullets (see Diamond Motif)
 
 ## Page Title Block
 
@@ -80,7 +78,7 @@ Taken from the `· ◇ ·` ornament: **two stacked square outlines turn +45° an
 ## Code
 
 - `#1e1e1e` surface, `breezedark` highlighting
-- Copy button: `.dbtn` (1.45rem) shown when the block is hovered; opens into the diamond motif on its own hover. Shows ✓ for 1.5s after copying
+- Copy button (shown when the block is hovered): 2rem square, `1px #333` border, `#888` icon; hover → `#e8e8e8` icon, `#888` border. No motif animation. ✓ for 1.5s after copying
 
 ## Tables
 
