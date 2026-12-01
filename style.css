@@ -131,6 +131,26 @@ nav a[aria-current="page"] .motif {
     opacity: 1;
 }
 
+/* In the nav the mark is static: already a diamond, dots already out */
+nav a .motif .m-sq-a,
+nav a .motif .m-sq-b {
+    transform: rotate(45deg);
+    transition: none;
+}
+
+nav a .motif .m-dot {
+    opacity: 1;
+    transition: none;
+}
+
+nav a .motif .m-dot-l {
+    transform: translateX(calc(var(--m-reach) * -1));
+}
+
+nav a .motif .m-dot-r {
+    transform: translateX(var(--m-reach));
+}
+
 nav a + a::before {
     content: "·";
     position: absolute;
@@ -375,7 +395,7 @@ div.sourceCode {
 
 .copy-btn {
     --dbtn-size: 1.45rem;
-    --dbtn-reach: 1.35rem;
+    --dbtn-reach: 1.2rem;
     --dbtn-bg: #1e1e1e;
     position: absolute;
     top: 0.7rem;
@@ -619,8 +639,11 @@ h3:hover .heading-anchor,
 
 :where(.dbtn) {
     --dbtn-size: 1.72rem;
-    --dbtn-reach: 1.6rem;
+    --dbtn-reach: 1.45rem;
     --dbtn-bg: #121212;
+    /* A diamond reads larger than a square of equal area (its width and
+       height are 41% bigger), so it is shrunk to look the same size. */
+    --dbtn-optical: 0.86;
 }
 
 .dbtn {
@@ -648,13 +671,13 @@ h3:hover .heading-anchor,
 
 .dbtn:hover::before,
 .dbtn:focus-visible::before {
-    transform: rotate(45deg);
+    transform: rotate(45deg) scale(var(--dbtn-optical));
     border-color: #bbb;
 }
 
 .dbtn:hover::after,
 .dbtn:focus-visible::after {
-    transform: rotate(-45deg);
+    transform: rotate(-45deg) scale(var(--dbtn-optical));
     border-color: #bbb;
 }
 
@@ -732,29 +755,24 @@ h3:hover .heading-anchor,
     transition: transform 0.6s var(--motif-ease), opacity 0.3s;
 }
 
-.motif.is-open .m-sq-a,
-nav a:hover .motif .m-sq-a {
+.motif.is-open .m-sq-a {
     transform: rotate(45deg);
 }
 
-.motif.is-open .m-sq-b,
-nav a:hover .motif .m-sq-b {
+.motif.is-open .m-sq-b {
     transform: rotate(-45deg);
 }
 
-.motif.is-open .m-dot,
-nav a:hover .motif .m-dot {
+.motif.is-open .m-dot {
     opacity: 1;
     transition: transform 0.6s var(--motif-ease) 0.05s, opacity 0.25s 0.2s;
 }
 
-.motif.is-open .m-dot-l,
-nav a:hover .motif .m-dot-l {
+.motif.is-open .m-dot-l {
     transform: translateX(calc(var(--m-reach) * -1));
 }
 
-.motif.is-open .m-dot-r,
-nav a:hover .motif .m-dot-r {
+.motif.is-open .m-dot-r {
     transform: translateX(var(--m-reach));
 }
 
@@ -762,8 +780,8 @@ nav a:hover .motif .m-dot-r {
 
 #back-to-top {
     position: fixed;
-    bottom: 1.75rem;
-    right: 2.25rem;
+    bottom: 1rem;
+    right: 1.4rem;
     font-size: 0.85rem;
     opacity: 0;
     pointer-events: none;

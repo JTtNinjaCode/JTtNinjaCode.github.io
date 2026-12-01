@@ -28,12 +28,12 @@ Taken from the `· ◇ ·` ornament: **two stacked square outlines turn +45° an
 | Where | Component | Trigger |
 |-------|-----------|---------|
 | Ornament under the nav (SVG) | `.orn-sq-a/b`, `.orn-dot-l/r`, `.orn-line-l/r` | Draws in on page load (square → diamond, dots out, hairlines extend); on hover the halves turn another ±90° and the dots ease outward |
-| Nav current-page mark | `.motif` appended to each `nav a` by JS | Opens shortly after load under the active link; other links show and open it on hover |
+| Nav current-page mark | `.motif` appended to each `nav a` by JS | **Static** `·◇·` (no morph): shown under the active link, fades in under other links on hover |
 | Section breaks | `<hr>` → `.section-break .motif` (JS) | Opens when scrolled into view (IntersectionObserver), once |
 | Back to top | `.dbtn` | Hover / focus |
 | Code copy button | `.dbtn` (`.copy-btn`) | Hover / focus; icon becomes ✓ for 1.5s after copying |
 
-`.dbtn` sizes come from `--dbtn-size`, `--dbtn-reach` (dot distance) and `--dbtn-bg`; `.motif` from `--m-size` and `--m-reach`. Without JS, `<hr>` falls back to a static `· ◇ ·`.
+`.dbtn` sizes come from `--dbtn-size`, `--dbtn-reach` (dot distance), `--dbtn-bg` and `--dbtn-optical` (0.86: the opened diamond is scaled down because a diamond of equal area looks larger than the square); `.motif` from `--m-size` and `--m-reach`. Without JS, `<hr>` falls back to a static `· ◇ ·`.
 
 ## Typography
 
@@ -48,7 +48,7 @@ Taken from the `· ◇ ·` ornament: **two stacked square outlines turn +45° an
 ## Navigation
 
 - Centered row of all-small-caps text links (1.25rem = 30px), `#888`, separated by `·` in `#555`
-- Hover → `#e8e8e8` plus a small opening `·◇·` mark below; current section → `#e8e8e8` with the mark open (JS sets `aria-current`; blog posts count as "blog")
+- Hover → `#e8e8e8` plus a small static `·◇·` mark fading in below; current section → `#e8e8e8` with the mark shown (JS sets `aria-current`; blog posts count as "blog")
 - Same on mobile, no hamburger
 
 ## Ornament
@@ -107,7 +107,7 @@ Taken from the `· ◇ ·` ornament: **two stacked square outlines turn +45° an
 ## Floating UI
 
 - **Progress bar**: 2px accent `#a8b4c4` at 60% opacity
-- **Back to top**: `.dbtn`, 1.72rem square outline (`#444`) with an upright `#888` arrow; appears after 300px. Opens into the diamond motif on hover
+- **Back to top**: `.dbtn`, 1.72rem square outline (`#444`) with an upright `#888` arrow; sits at the bottom-right corner (1rem / 1.4rem); appears after 300px. Opens into the diamond motif on hover
 
 ## Blog Index
 

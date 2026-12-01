@@ -342,11 +342,7 @@ $endif$
             if (path === target || path.indexOf(section) !== -1) {
                 a.setAttribute('aria-current', 'page');
             }
-            var m = makeMotif();
-            if (a.getAttribute('aria-current') === 'page') {
-                setTimeout(function() { m.classList.add('is-open'); }, 450);
-            }
-            a.appendChild(m);
+            a.appendChild(makeMotif());
         });
     })();
     </script>
