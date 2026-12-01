@@ -52,6 +52,11 @@ root: "../"               # "../" for blog posts, "" for top-level pages
 
 To add a top-level page: create `content/pagename.md` with `root: ""` and add a nav link in the `<nav>` section of `template.html`.
 
+## Performance
+
+- **CJK fonts are subset per page.** `scripts/font-vars.sh` scans the page source plus `content/blog.md` for CJK characters and passes `-V cjk_text=…`; the template requests Noto Serif TC with Google Fonts' `text=` parameter, so only those glyphs download. Above 1200 distinct characters it passes `cjk_full=true` and the full (unicode-range sliced) font is used instead. Every page depends on `content/blog.md` for this reason.
+- **Home page recent posts are built in, not fetched.** `content/index.md` has a `<!-- recent-posts -->` line; the Makefile's `build/index.html` rule pipes it through `scripts/recent-posts.sh`, which inserts the first three entries of `content/blog.md`.
+
 ## Syntax Highlighting
 
 `syntax.theme` is a skylighting JSON theme in the site palette (muted: keywords in the accent, strings warm grey, comments dim italic). Colors must be 6-digit hex; token names must be valid (`Other`, not `Others`), or pandoc fails with "Could not read highlighting theme". Its background is null so `style.css` controls the code surface.

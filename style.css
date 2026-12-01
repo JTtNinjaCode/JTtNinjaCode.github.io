@@ -537,7 +537,8 @@ a.footnote-back::after,
 footer {
     margin-top: 2.5rem;
     padding: 1.5rem 0 1rem;
-    background: var(--fade-rule-mid) top / 100% 1px no-repeat;
+    /* Short centred rule matching the ornament's width: the page's bookends */
+    background: var(--fade-rule-mid) top center / min(15rem, 70%) 1px no-repeat;
     font-size: 1rem;
     color: #666;
     text-align: center;
@@ -995,6 +996,24 @@ h3:hover .heading-anchor,
 }
 
 /* === Blog Index === */
+
+/* Year headings are group labels, not titles: same voice as the dates */
+.blog-index main h2 {
+    margin: 2rem 0 0.25rem;
+    font-family: inherit;
+    font-size: 1.05rem;
+    color: #777;
+    font-variant: all-small-caps;
+    letter-spacing: 0.14em;
+}
+
+.blog-index main h2:first-child {
+    margin-top: 0;
+}
+
+.blog-index main h2 .heading-anchor {
+    display: none;
+}
 
 :is(.blog-index main, .recent-posts) ul {
     padding-left: 0;

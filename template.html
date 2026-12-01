@@ -15,8 +15,14 @@ $endif$
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121212'/%3E%3Cpath d='M50 12 L62 50 L50 88 L38 50Z' fill='%23d4d4d4'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${root}style.css?v=38">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+$if(cjk_full)$
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+$endif$
+$if(cjk_text)$
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&text=$cjk_text$&display=swap" rel="stylesheet">
+$endif$
+    <link rel="stylesheet" href="${root}style.css?v=39">
 $if(math)$
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -433,26 +439,6 @@ $endif$
                 t.textContent = d.toLocaleDateString(/^zh/.test(document.documentElement.lang) ? 'zh-TW' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
             }
         });
-
-        // Home page: show the three most recent posts from the blog index
-        var recent = document.getElementById('recent-posts');
-        if (recent && window.fetch) {
-            fetch('${root}blog.html').then(function(r) { return r.text(); }).then(function(html) {
-                var doc = new DOMParser().parseFromString(html, 'text/html');
-                var ul = document.createElement('ul');
-                [].slice.call(doc.querySelectorAll('main li'), 0, 3).forEach(function(li) {
-                    var a = li.querySelector('a');
-                    a.setAttribute('href', '${root}' + a.getAttribute('href'));
-                    ul.appendChild(document.importNode(li, true));
-                });
-                recent.appendChild(ul);
-                var all = document.createElement('a');
-                all.className = 'all-posts';
-                all.href = '${root}blog.html';
-                all.textContent = 'all posts';
-                recent.appendChild(all);
-            }).catch(function() {});
-        }
 
         // Mark the current section in the nav (blog posts count as "blog")
         var path = window.location.pathname.replace(/\/$$/, '/index.html');
