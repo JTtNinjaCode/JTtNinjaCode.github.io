@@ -24,7 +24,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y pandoc
 
       - name: Build site
-        run: make SITE_URL=https://jttninjacode.github.io
+        run: make
 
       - uses: actions/configure-pages@v5
 

@@ -4,8 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Build Commands
 
-- `make` — Build all Markdown files to HTML, copy `style.css` and images, generate `build/feed.xml`, and remove stale files from `build/`
-- `make SITE_URL=https://example.com` — Same, with absolute links in the RSS feed (default `http://localhost:8000`)
+- `make` — Build all Markdown files to HTML, copy `style.css` and images, and remove stale files from `build/`
 - `make serve` — Build and start dev server at `localhost:8000`
 - `make clean` — Delete the `build/` directory
 
@@ -24,7 +23,7 @@ Manual post creation: add `content/blog/YYYY-MM-DD-slug.md` with YAML frontmatte
 
 Static site generator built on Pandoc + Make. Source Markdown in `content/` builds to `build/`, preserving subdirectory structure.
 
-**Build pipeline:** `content/**/*.md` → Pandoc + `template.html` → `build/**/*.html`; `content/blog/*.md` → `scripts/build-feed.sh` + `feed-item.xml` → `build/feed.xml`
+**Build pipeline:** `content/**/*.md` → Pandoc + `template.html` → `build/**/*.html`
 
 Pandoc flags: `--standalone --template=template.html --highlight-style=breezedark --katex`
 
@@ -59,4 +58,4 @@ Single file: `style.css`; design spec in `style.md` (keep the two in sync). Colo
 
 ## Deployment
 
-GitHub Pages (repo `JTtNinjaCode/JTtNinjaCode.github.io`, URL `https://jttninjacode.github.io/`). Push to `main` → `.github/workflows/deploy.yml` builds with `make SITE_URL=https://jttninjacode.github.io` and deploys `build/`. No manual deploy step.
+GitHub Pages (repo `JTtNinjaCode/JTtNinjaCode.github.io`, URL `https://jttninjacode.github.io/`). Push to `main` → `.github/workflows/deploy.yml` builds with `make` and deploys `build/`. No manual deploy step.

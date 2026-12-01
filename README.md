@@ -17,10 +17,8 @@ A static site built with Pandoc, Make, and plain CSS. No frameworks, no package 
 ├── build/                # Generated site (git-ignored)
 ├── scripts/
 │   ├── new-post.sh       # Scaffold a post + update blog index
-│   ├── delete-post.sh    # Remove a post and its built output
-│   └── build-feed.sh     # Generate RSS feed
+│   └── delete-post.sh    # Remove a post and its built output
 ├── template.html         # Pandoc HTML template (+ inline JS)
-├── feed-item.xml         # Pandoc template for one RSS <item>
 ├── style.css             # All styles
 ├── style.md              # Design system spec
 ├── Makefile              # Build system
@@ -124,8 +122,7 @@ The pattern rule: any `.html` in the output depends on its corresponding `.md`, 
 
 **Targets:**
 
-- `make` or `make all` — Build all pages, copy `style.css` and images, generate `feed.xml`, and prune files in `build/` whose source was deleted.
-- `make SITE_URL=https://your.domain` — Same, with correct absolute links in the RSS feed (default `http://localhost:8000`).
+- `make` or `make all` — Build all pages, copy `style.css` and images, and prune files in `build/` whose source was deleted.
 - `make clean` — Delete the `build/` directory.
 - `make serve` — Build everything, then start a local server at `localhost:8000`.
 
@@ -148,7 +145,7 @@ The pattern rule: any `.html` in the output depends on its corresponding `.md`, 
 | KaTeX overflow | Horizontal scroll for wide equations |
 | Horizontal Rule | Subtle divider |
 | Footnotes | Hairline separator, smaller muted text |
-| Footer | Author · RSS, small caps |
+| Footer | Author name, small caps |
 | Tables | Full-width, minimal borders |
 | Figures | Centered images with captions |
 | Epigraph | Centered opening quote |
@@ -200,4 +197,4 @@ Pandoc collects footnotes and renders them at the bottom of the page.
 
 ## Deployment
 
-The site is hosted on GitHub Pages at <https://jttninjacode.github.io/>. Every push to `main` triggers `.github/workflows/deploy.yml`, which installs Pandoc, runs `make SITE_URL=https://jttninjacode.github.io`, and publishes `build/`. You can also re-run it manually from the repo's Actions tab.
+The site is hosted on GitHub Pages at <https://jttninjacode.github.io/>. Every push to `main` triggers `.github/workflows/deploy.yml`, which installs Pandoc, runs `make`, and publishes `build/`. You can also re-run it manually from the repo's Actions tab.

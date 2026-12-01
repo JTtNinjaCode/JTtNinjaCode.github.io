@@ -99,7 +99,7 @@ Nothing uses pure `#fff`.
 
 ## Footer
 
-- `#2a2a2a` hairline on top, all-small-caps `#666`: author `·` rss
+- `#2a2a2a` hairline on top, all-small-caps `#666` author name; omitted when the page has no `author`
 
 ## Layout
 

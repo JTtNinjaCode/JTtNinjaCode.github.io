@@ -1,7 +1,0 @@
-    <item>
-      <title>$pagetitle$</title>
-      <link>$site_url$/blog/$slug$.html</link>
-      <guid>$site_url$/blog/$slug$.html</guid>
-      <pubDate>$rfcdate$</pubDate>
-      <description><![CDATA[$body$]]></description>
-    </item>

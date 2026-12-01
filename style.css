@@ -381,20 +381,6 @@ footer {
     letter-spacing: 0.12em;
 }
 
-footer a {
-    color: #666;
-    text-decoration: none;
-}
-
-footer a:hover {
-    color: #e8e8e8;
-}
-
-footer .sep {
-    margin: 0 0.6rem;
-    color: #444;
-}
-
 /* === Tables === */
 
 table {

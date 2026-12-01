@@ -13,11 +13,10 @@ $if(description)$
 $endif$
     <meta property="og:type" content="$if(date)$article$else$website$endif$">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121212'/%3E%3Cpath d='M50 12 L62 50 L50 88 L38 50Z' fill='%23d4d4d4'/%3E%3C/svg%3E">
-    <link rel="alternate" type="application/rss+xml" title="RSS" href="${root}feed.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${root}style.css?v=5">
+    <link rel="stylesheet" href="${root}style.css?v=6">
 $if(math)$
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -80,12 +79,11 @@ $endif$
     <main>
 $body$
     </main>
-    <footer>
 $if(author)$
-        $for(author)$$author$$sep$, $endfor$<span class="sep">·</span>
-$endif$
-        <a href="${root}feed.xml">rss</a>
+    <footer>
+        $for(author)$$author$$sep$, $endfor$
     </footer>
+$endif$
     <a href="#top" id="back-to-top" aria-label="Back to top">&#x2191;</a>
     <script>
     (function() {
