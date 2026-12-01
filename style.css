@@ -901,7 +901,7 @@ h3:hover .heading-anchor,
 }
 
 #toc li:hover::after,
-#toc li.active::after {
+#toc li.lit::after {
     transform: translateY(-50%) scaleY(1);
 }
 
@@ -913,7 +913,7 @@ h3:hover .heading-anchor,
 }
 
 #toc li:hover a,
-#toc li.active a {
+#toc li.lit a {
     color: #e8e8e8;
 }
 

@@ -16,7 +16,7 @@ $endif$
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${root}style.css?v=28">
+    <link rel="stylesheet" href="${root}style.css?v=29">
 $if(math)$
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
@@ -207,11 +207,38 @@ $endif$
                         current = h.id;
                     }
                 });
+                // At the very bottom the last headings can never reach the
+                // threshold, so the last one counts as current
+                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+                    current = headings[headings.length - 1].id;
+                }
                 tocLinks.forEach(function(link) {
                     var on = link.getAttribute('href') === '#' + current;
+                    var li = link.closest('li');
                     link.classList.toggle('active', on);
-                    link.closest('li').classList.toggle('active', on);
+                    li.classList.toggle('active', on);
+                    setLit(li, on);
                 });
+            }
+            // .lit drives the white text and the rule. Once lit, an entry stays
+            // lit long enough for the rule to grow all the way before it
+            // retracts, so fast scrolling never cuts the animation off midway.
+            var LIT_MIN = 380;
+            function setLit(li, on) {
+                if (on) {
+                    clearTimeout(li._unlit);
+                    if (!li.classList.contains('lit')) {
+                        li.classList.add('lit');
+                        li._litAt = Date.now();
+                    }
+                } else if (li.classList.contains('lit') && !li._unlitPending) {
+                    li._unlitPending = true;
+                    li._unlit = setTimeout(function() {
+                        li._unlitPending = false;
+                        if (!li.classList.contains('active')) li.classList.remove('lit');
+                    }, Math.max(0, LIT_MIN - (Date.now() - li._litAt)));
+                }
+                if (on) li._unlitPending = false;
             }
             function settleToc() {
                 tocItems.forEach(function(li) {
