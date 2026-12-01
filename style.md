@@ -27,7 +27,7 @@ Nothing uses pure `#fff` at rest; it appears only as a hover peak (blog-index ti
 
 ## Chinese (`lang: zh-Hant`)
 
-- Font: **Noto Serif TC** (思源宋體 / Source Han Serif, the companion of Source Serif 4). Each page requests only the CJK glyphs it uses (Google Fonts `text=` subset built by `scripts/font-vars.sh`), e.g. 6 glyphs ≈ 2 KB on English pages; pages with >1200 distinct characters fall back to the full sliced font. Han glyphs fall through to it from Source Serif 4 (body) and Playfair Display (headings); Latin and digits stay in the Latin fonts
+- Font: **Noto Serif TC** (思源宋體 / Source Han Serif, the companion of Source Serif 4), loaded from Google Fonts in unicode-range slices, so the browser only downloads the slices containing glyphs a page uses. Han glyphs fall through to it from Source Serif 4 (body) and Playfair Display (headings); Latin and digits stay in the Latin fonts
 - Line-height 1.85 (vs 1.6), tracking 0.03em on body text, 0.06em on headings
 - No italics: `<em>` becomes emphasis dots under the characters (著重號); blockquotes, subtitles and captions are upright
 - Justified on desktop, left-aligned on ≤980px (mixed CJK/Latin lines stretch badly in narrow columns)
@@ -137,7 +137,7 @@ Every rule fades out at its ends, like the ornament's lines (long fades: solid o
 ## Blog Index
 
 - `pageclass: blog-index` in `content/blog.md` frontmatter adds a body class
-- The home page's `<!-- recent-posts -->` line is replaced at build time with the first three blog-index rows (same row style) and an "all posts →" link
+- The home page has `<div id="recent-posts" class="recent-posts">`; JS fetches `blog.html`, copies the first three rows (same row style) and adds an "all posts →" link
 - Each post is a row: title (`#d4d4d4`, no underline) left, date (`<span class="post-date">`, all-small-caps `#777`) right, `#222` hairline between rows
 - Year headings are quiet group labels: all-small-caps, `#777`, same voice as the dates (not Playfair titles)
 

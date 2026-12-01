@@ -17,8 +17,6 @@ A static site built with Pandoc, Make, and plain CSS. No frameworks, no package 
 ├── build/                # Generated site (git-ignored)
 ├── scripts/
 │   ├── new-post.sh       # Scaffold a post + update blog index
-│   ├── font-vars.sh      # Per-page CJK glyph list for the font request
-│   ├── recent-posts.sh   # Inserts recent posts into the home page at build time
 │   └── delete-post.sh    # Remove a post and its built output
 ├── template.html         # Pandoc HTML template (+ inline JS)
 ├── syntax.theme          # Code highlighting colors

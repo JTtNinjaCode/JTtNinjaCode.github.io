@@ -13,4 +13,4 @@ If you're looking for my writing, head to the [blog](blog.html). If you want to 
 
 ## Recent
 
-<!-- recent-posts -->
+<div id="recent-posts" class="recent-posts"></div>
