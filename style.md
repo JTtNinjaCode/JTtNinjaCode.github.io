@@ -28,7 +28,7 @@ Nothing uses pure `#fff` at rest; it appears only as a hover peak (blog-index ti
 
 ## Interaction
 
-Everything decorative or secondary is muted at rest and brightens on hover (0.3–0.4s): nav links, ornament, list bullets, blockquotes (text → `#e8e8e8`, rule → accent, cite brightens), figure captions, table rows (with `#181818` row tint), blog-index rows (title, date and rule together), title-block subtitle/date, footer, TOC, heading anchors.
+Everything decorative or secondary is muted at rest and brightens on hover (0.3–0.4s): nav links, ornament, list bullets, blockquotes (text → `#e8e8e8`, rule → accent, cite brightens), figure captions, table rows (with a `#1c1c1c` row tint that fades out to both sides), blog-index rows (title, date and rule together), title-block subtitle/date, footer, TOC, heading anchors.
 
 ## Diamond Motif (signature motion)
 
@@ -43,7 +43,7 @@ Taken from the `· ◇ ·` ornament (the ornament itself is static apart from br
 
 ## Hairlines
 
-Every rule fades out at its ends, like the ornament's lines, so it reads as a drawn stroke rather than a ruled border (`--fade-rule`, `--fade-rule-mid`, `--fade-rule-strong` in `:root`):
+Every rule fades out at its ends, like the ornament's lines (long fades: solid only in the middle ~30%, `transparent → color 35% … 65% → transparent`), so it reads as a drawn stroke rather than a ruled border (`--fade-rule`, `--fade-rule-mid`, `--fade-rule-strong` in `:root`):
 
 - Nav underline: 1px, slightly wider than the word, `#999` fading both ends (50% on hover, full on the current page)
 - Blog-index row rules, table row rules (header rule stronger), footer and footnotes top rules: horizontal fades
