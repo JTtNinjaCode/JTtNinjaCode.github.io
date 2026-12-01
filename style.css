@@ -534,23 +534,27 @@ h3:hover .heading-anchor,
 
 /* === Back to Top (floating) === */
 
+/*
+ * Two stacked square outlines. On hover one turns +45deg and the other
+ * -45deg, so the square opens symmetrically into a single diamond, while
+ * two dots slide out left and right: the "· ◇ ·" ornament under the nav.
+ */
 #back-to-top {
+    --btt-ease: cubic-bezier(0.65, 0, 0.35, 1);
     position: fixed;
-    bottom: 1.5rem;
-    right: 1.5rem;
-    width: 2.5rem;
-    height: 2.5rem;
-    background: #121212;
-    border: 1px solid #333;
+    bottom: 1.75rem;
+    right: 2.25rem;
+    width: 2.1rem;
+    height: 2.1rem;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #888;
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     text-decoration: none;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s, color 0.3s, border-color 0.3s;
+    transition: opacity 0.3s;
 }
 
 #back-to-top.visible {
@@ -558,9 +562,78 @@ h3:hover .heading-anchor,
     pointer-events: auto;
 }
 
-#back-to-top:hover {
+#back-to-top::before,
+#back-to-top::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #444;
+    transition: transform 0.6s var(--btt-ease), border-color 0.4s;
+}
+
+#back-to-top::before {
+    background: #121212;
+}
+
+#back-to-top:hover::before,
+#back-to-top:focus-visible::before {
+    transform: rotate(45deg) scale(0.82);
+    border-color: #bbb;
+}
+
+#back-to-top:hover::after,
+#back-to-top:focus-visible::after {
+    transform: rotate(-45deg) scale(0.82);
+    border-color: #bbb;
+}
+
+.btt-arrow {
+    position: relative;
+    z-index: 1;
+    line-height: 1;
+    transition: color 0.4s;
+}
+
+#back-to-top:hover .btt-arrow,
+#back-to-top:focus-visible .btt-arrow {
     color: #e8e8e8;
-    border-color: #888;
+}
+
+.btt-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.2rem;
+    height: 0.2rem;
+    margin: -0.1rem 0 0 -0.1rem;
+    border-radius: 50%;
+    background: #bbb;
+    opacity: 0;
+    transition: transform 0.6s var(--btt-ease), opacity 0.3s;
+}
+
+#back-to-top:hover .btt-dot,
+#back-to-top:focus-visible .btt-dot {
+    opacity: 1;
+    transition: transform 0.6s var(--btt-ease) 0.05s, opacity 0.25s 0.25s;
+}
+
+#back-to-top:hover .btt-dot-l,
+#back-to-top:focus-visible .btt-dot-l {
+    transform: translateX(-1.6rem);
+}
+
+#back-to-top:hover .btt-dot-r,
+#back-to-top:focus-visible .btt-dot-r {
+    transform: translateX(1.6rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #back-to-top::before,
+    #back-to-top::after,
+    .btt-dot {
+        transition: none;
+    }
 }
 
 /* === Table of Contents === */

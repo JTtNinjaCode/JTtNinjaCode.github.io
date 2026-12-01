@@ -93,7 +93,7 @@ Everything decorative or secondary is muted at rest and brightens on hover (0.3�
 ## Floating UI
 
 - **Progress bar**: 2px accent `#a8b4c4` at 60% opacity
-- **Back to top**: 2.5rem square, `#121212` bg, `1px #333` border, `#888` arrow; hover brightens like the copy button; appears after 300px
+- **Back to top**: 2.1rem square outline (`#444`) with an upright `#888` arrow; appears after 300px. On hover two stacked squares turn +45° and −45° at once, opening symmetrically into one diamond (scaled 0.82) while two dots slide out left and right, forming the `· ◇ ·` ornament; everything brightens to `#bbb`/`#e8e8e8`. 0.6s ease-in-out; no motion with `prefers-reduced-motion`
 
 ## Blog Index
 
