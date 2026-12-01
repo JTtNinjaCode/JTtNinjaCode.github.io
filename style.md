@@ -29,7 +29,7 @@ Nothing uses pure `#fff`.
 
 ## Navigation
 
-- Centered row of all-small-caps text links, `#888`, separated by `·` in `#555`
+- Centered row of all-small-caps text links (1.3rem), `#888`, separated by `·` in `#555`
 - Hover → `#e8e8e8`; current section → `#e8e8e8` + 1px `#666` underline (JS sets `aria-current`; blog posts count as "blog")
 - Same on mobile, no hamburger
 
