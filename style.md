@@ -118,7 +118,7 @@ Every rule fades out at its ends, like the ornament's lines (long fades: solid o
 ## Table of Contents
 
 - Fixed left sidebar (11.6rem wide, `left: 0.9rem`). The current entry's text and vertical rule follow the scroll immediately (so the focus visibly moves), and once lit an entry stays lit for at least 380ms (`li.lit`) so its rule always grows all the way before retracting, even when scrolling fast; at the bottom of the page the last entry counts as current; its diamond only surfaces once scrolling has settled for 180ms (`li.active.settled`), so a smooth scroll from a TOC click doesn't flash diamonds on every entry it passes. The diamond means *current position* only: hovering an entry brightens its text and grows the rule, but never shows a diamond at ≥1720px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
-- The first entry is the page title (Playfair, links to `#top`); it is current until the first section is reached, so **exactly one entry is always lit**.
+- The first entry is the page title, styled exactly like the other entries (links to `#top`); it is current until the first section is reached, so **exactly one entry is always lit**.
 - 0.95rem, `#666`, 11.6rem wide, 0.9rem from the left edge. Hovered and current entries turn `#e8e8e8`. A **single** vertical rule (`.toc-indicator`, fading at both ends) slides to the current entry (0.45s), so the focus visibly moves without several rules lighting up at once. A small diamond (0.36rem) surfaces left of the rule only for the current entry and only once scrolling has settled (180ms); hover never shows a diamond. At the page bottom the last entry counts as current. Long items fade and marquee on hover (inside `.toc-clip`)
 
 ## Floating UI
