@@ -28,7 +28,7 @@ Static site generator built on Pandoc + Make. Source Markdown in `content/` buil
 
 Pandoc flags: `--standalone --template=template.html --highlight-style=breezedark --katex`
 
-Client-side JS lives inline in `template.html` (progress bar, TOC, heading anchors, code copy, lightbox, mobile nav). KaTeX is loaded only when the page has math (`$if(math)$`).
+Client-side JS lives inline in `template.html` (progress bar, TOC, heading anchors, code copy, lightbox, current-page nav highlight). Literal `$` in template JS must be written `$$`. KaTeX is loaded only when the page has math (`$if(math)$`).
 
 ## YAML Frontmatter
 

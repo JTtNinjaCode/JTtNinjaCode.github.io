@@ -28,16 +28,16 @@ Sharp everywhere. All `border-radius: 0`.
 ## Links
 
 - **Body links**: `#a8b4c4` with underline, hover fades to `#fff` over 0.3s
-- **Nav links**: boxed (1px solid white border), 1.2rem, no underline, small-caps. Hover inverts: white background, `#121212` text, 0.3s transition
+- **Nav links**: plain small-caps text, 1.15rem, `#888`, `letter-spacing: 0.14em`, separated by `·` (`#555`). Hover `#e8e8e8`; current section `#e8e8e8` with a 1px `#666` underline (set by JS via `aria-current`)
 
 ## Navigation
 
-- Small-caps, `letter-spacing: 0.08em`, centered, no bottom border
-- **Mobile** (`max-width: 980px`): hidden by default, toggled by a fixed button in the top-left corner (same square style as back-to-top)
+- Centered row of text links, no boxes, no border
+- Always visible, including mobile (gap shrinks at ≤980px); no hamburger toggle
 
 ## Ornament
 
-- SVG flourish under the nav, `#555`, brightens to `#888` on hover
+- Thin rule under the nav: two hairlines fading outward, a small outlined diamond and two dots in the middle. `#666`, 15rem wide (max 70%)
 
 ## Titles
 

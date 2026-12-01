@@ -1,6 +1,6 @@
 # Personal Site
 
-A static site built with Pandoc, Make, and plain CSS. No frameworks, no package manager, no dependencies beyond Pandoc and Python (for the dev server). A small amount of inline JavaScript in the template adds reading conveniences (TOC, progress bar, code copy, image lightbox); KaTeX is loaded only on pages with math.
+A static site built with Pandoc, Make, and plain CSS. No frameworks, no package manager, no dependencies beyond Pandoc and Python (for the dev server). A small amount of inline JavaScript in the template adds reading conveniences (TOC, progress bar, code copy, image lightbox, current-page nav highlight); KaTeX is loaded only on pages with math.
 
 ## Directory Structure
 
@@ -139,8 +139,8 @@ The pattern rule: any `.html` in the output depends on its corresponding `.md`, 
 | Headings | h1–h6 sizing and spacing |
 | Paragraphs & Inline | Paragraph margins, bold/italic |
 | Links | `#a8b4c4`, hover `#fff` |
-| Navigation | Boxed small-caps nav bar |
-| Ornament | SVG flourish under the nav |
+| Navigation | Small-caps text links with `·` separators |
+| Ornament | Fading hairline rule with a diamond |
 | Article Header | Title, subtitle, date styling |
 | Lists | Star bullets, spacing |
 | Blockquotes | Card background, curly quotes |
@@ -156,7 +156,7 @@ The pattern rule: any `.html` in the output depends on its corresponding `.md`, 
 | Reading Progress Bar | Top scroll indicator |
 | Back to Top | Floating bottom-right button |
 | Table of Contents | Left sidebar (≥1400px) |
-| Nav Toggle / Responsive | Adjustments at ≤980px |
+| Responsive | Adjustments at ≤980px |
 | Lightbox | Full-screen image viewer |
 
 **To change the site width:** edit `min(47rem, ...)` in `body`'s `grid-template-columns` (also in the `@media (max-width: 980px)` block).
