@@ -99,8 +99,8 @@ Taken from the `· ◇ ·` ornament (the ornament itself is static apart from br
 
 ## Table of Contents
 
-- Fixed left sidebar (10rem wide) at ≥1520px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
-- 0.85rem, `#666`; hover / current section `#e8e8e8`; long items fade and marquee on hover
+- Fixed left sidebar (11rem wide) at ≥1520px, so it never overlaps the text column, built from h2/h3 (when there are 2+)
+- 0.95rem, `#666`, 11rem wide. The hovered entry and the current section turn `#e8e8e8`, a short vertical rule grows in at their left, and a small diamond surfaces to the left of the rule. Long items fade and marquee on hover (inside `.toc-clip`, so the markers stay put)
 
 ## Floating UI
 
