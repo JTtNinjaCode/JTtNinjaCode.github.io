@@ -153,5 +153,5 @@ Every rule fades out at its ends, like the ornament's lines (long fades: solid o
 
 ## Scaffolding
 
-New posts: `./scripts/new-post.sh YYYY-MM-DD "Post Title" [slug]`
+New posts: `uv run scripts/new_post.py YYYY-MM-DD "Post Title" [slug]`
 Creates `content/blog/YYYY-MM-DD-slug.md`, `content/blog/images/YYYY-MM-DD-slug/`, and a blog-index row.
