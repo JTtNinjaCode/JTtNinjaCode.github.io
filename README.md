@@ -2,7 +2,7 @@
 
 A static site built with [Pandoc](https://pandoc.org/), Make, and plain CSS. Live at <https://jttninjacode.github.io/>.
 
-Requires `pandoc`, `make`, `python3` (preview server), and `uv` (post scripts).
+Requires `pandoc`, `make`, and `python3` 3.8+ (preview server and post scripts).
 
 ## Build
 
@@ -15,9 +15,9 @@ make clean    # delete build/
 ## Posts
 
 ```bash
-uv run scripts/new_post.py 2026-03-01 "My Post Title"
-uv run scripts/new_post.py 2026-03-01 "中文標題" my-slug   # non-ASCII titles need a slug
-uv run scripts/delete_post.py                             # pick posts from a list
+python3 scripts/new_post.py 2026-03-01 "My Post Title"
+python3 scripts/new_post.py 2026-03-01 "中文標題" my-slug   # non-ASCII titles need a slug
+python3 scripts/delete_post.py                             # pick posts from a list
 ```
 
 `new_post.py` creates the Markdown file and image folder, and adds the link to `content/blog.md`.

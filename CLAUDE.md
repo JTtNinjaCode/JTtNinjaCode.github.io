@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Static site: `content/**/*.md` → Pandoc + `template.html` → `build/**/*.html`. Dependencies: `pandoc`, `python3` (dev server), `uv` (post scripts; standard library only). No npm.
+Static site: `content/**/*.md` → Pandoc + `template.html` → `build/**/*.html`. Dependencies: `pandoc`, `python3` 3.8+ (dev server and post scripts; standard library only). No npm.
 
 ## Commands
 
@@ -8,8 +8,8 @@ Static site: `content/**/*.md` → Pandoc + `template.html` → `build/**/*.html
 make          # build, and remove stale files from build/
 make serve    # build and serve at localhost:8000
 make clean    # delete build/
-uv run scripts/new_post.py YYYY-MM-DD "Title" [slug]   # also updates content/blog.md; slug required for non-ASCII titles
-uv run scripts/delete_post.py                          # interactive; removes post, images, index entry, built output
+python3 scripts/new_post.py YYYY-MM-DD "Title" [slug]   # also updates content/blog.md; slug required for non-ASCII titles
+python3 scripts/delete_post.py                          # interactive; removes post, images, index entry, built output
 ```
 
 `content/blog.md` entry format (newest first): `- [Title](blog/YYYY-MM-DD-slug.html) <span class="post-date">Month Day</span>`
