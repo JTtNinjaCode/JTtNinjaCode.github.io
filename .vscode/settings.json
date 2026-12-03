@@ -1,0 +1,5 @@
+{
+  "markdown.copyFiles.destination": {
+    "**/content/blog/*.md": "images/${documentBaseName}/${fileName}"
+  }
+}
