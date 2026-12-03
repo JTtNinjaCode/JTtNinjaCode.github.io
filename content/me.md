@@ -1,7 +1,7 @@
 ---
 title: About Me
-description: "About Brian — an engineer who reads too much."
-author: Brian
+description: "About Brian Hsu — an engineer who reads too much."
+author: Brian Hsu
 root: ""
 ---
 

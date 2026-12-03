@@ -1,7 +1,7 @@
 ---
 title: Welcome
 description: "A quiet corner of the internet for notes on reading, thinking, and building."
-author: Brian
+author: Brian Hsu
 root: ""
 ---
 

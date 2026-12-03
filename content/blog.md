@@ -1,7 +1,7 @@
 ---
 title: Blog
 description: "All posts, newest first."
-author: Brian
+author: Brian Hsu
 pageclass: blog-index
 root: ""
 ---

@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BLOG_DIR = ROOT / "content" / "blog"
 BLOG_MD = ROOT / "content" / "blog.md"
-AUTHOR = "Brian"
+AUTHOR = "Brian Hsu"
 
 ENTRY_DATE = re.compile(r"\(blog/(\d{4}-\d{2}-\d{2})-")
 YEAR_HEADING = re.compile(r"## (\d{4})\s*$")

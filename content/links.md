@@ -1,7 +1,7 @@
 ---
 title: Links
 description: "A collection of things I return to: tools, typography, and reading."
-author: Brian
+author: Brian Hsu
 root: ""
 ---
 

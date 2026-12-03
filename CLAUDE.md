@@ -22,7 +22,7 @@ title: Post Title
 subtitle: Optional subtitle
 date: 2026-02-14          # posts only
 description: "Plain-text summary for <meta description>/og:description"
-author: Brian             # shown in footer; footer is omitted without it
+author: Brian Hsu         # shown in footer; footer is omitted without it
 lang: en                  # optional, defaults to en (use zh-Hant for Chinese posts)
 pageclass: blog-index     # optional body class (only content/blog.md uses it)
 root: "../"               # "../" for blog posts, "" for top-level pages; wrong value breaks CSS and nav
