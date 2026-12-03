@@ -9,7 +9,7 @@ This is a quiet corner of the internet where I keep notes on things I've been re
 
 The design is intentionally spare. I wanted something that felt like reading a well-set book — good type, comfortable margins, nothing competing for attention.
 
-If you're looking for my writing, head to the [blog](blog.html). If you want to know more about me, there's [a page for that](me.html). I also keep a list of [links](links.html) to things I've found valuable.
+If you're looking for my writing, head to the [blog](blog.html). If you want to know more about me, there's [a page for that](me.html). The [colophon](colophon.html) explains how this site is made.
 
 ## Recent
 
